@@ -3215,7 +3215,7 @@ Palabras clave: evolución biológica, pensamiento evolutivo, alfabetización ev
       <odeBlockId>20261229111816JUXGKP</odeBlockId>
       <blockName></blockName>
       <iconName></iconName>
-      <odePagStructureOrder>1</odePagStructureOrder>
+      <odePagStructureOrder>0</odePagStructureOrder>
       <odePagStructureProperties>
         <odePagStructureProperty>
           <key>visibility</key>
@@ -3253,68 +3253,6 @@ Palabras clave: evolución biológica, pensamiento evolutivo, alfabetización ev
 <p></p><p class="clearfix"></p></div>
             </div></div></div>]]></htmlView>
           <jsonProperties><![CDATA[{"ideviceId":"20261228191913OFGDJY","textInfoDurationInput":"","textInfoDurationTextInput":"Duración","textInfoParticipantsInput":"","textInfoParticipantsTextInput":"Agrupamiento","textTextarea":"<p>Las estructuras biológicas actuales son productos históricos. Su origen se encuentra en estructuras anteriores que han experimentado modificaciones a lo largo de las generaciones.</p>\n<p>Las alas de un murciélago, las aletas de una ballena y nuestros brazos, por ejemplo, son modificaciones de un patrón anatómico heredado de ancestros comunes.</p>\n<p>La evolución puede modificar estructuras existentes, combinar elementos, generar novedades y reutilizar características en nuevos contextos funcionales.</p>\n<p>Comprender esta dimensión histórica es fundamental para explicar cómo han podido aparecer estructuras complejas sin necesidad de un diseño previo.</p>\n<p></p>","textFeedbackInput":"Mostrar retroalimentación","textFeedbackTextarea":""}]]></jsonProperties>
-          <odeComponentsOrder>1</odeComponentsOrder>
-          <odeComponentsProperties>
-            <odeComponentsProperty>
-              <key>visibility</key>
-              <value>true</value>
-            </odeComponentsProperty>
-            <odeComponentsProperty>
-              <key>teacherOnly</key>
-              <value>false</value>
-            </odeComponentsProperty>
-            <odeComponentsProperty>
-              <key>cssClass</key>
-              <value></value>
-            </odeComponentsProperty>
-          </odeComponentsProperties>
-        </odeComponent>
-      </odeComponents>
-    </odePagStructure>
-    <odePagStructure>
-      <odePageId>20261229111816QWADVC</odePageId>
-      <odeBlockId>20261229111816OHOUQO</odeBlockId>
-      <blockName></blockName>
-      <iconName></iconName>
-      <odePagStructureOrder>2</odePagStructureOrder>
-      <odePagStructureProperties>
-        <odePagStructureProperty>
-          <key>visibility</key>
-          <value>true</value>
-        </odePagStructureProperty>
-        <odePagStructureProperty>
-          <key>teacherOnly</key>
-          <value>false</value>
-        </odePagStructureProperty>
-        <odePagStructureProperty>
-          <key>allowToggle</key>
-          <value>true</value>
-        </odePagStructureProperty>
-        <odePagStructureProperty>
-          <key>minimized</key>
-          <value>false</value>
-        </odePagStructureProperty>
-        <odePagStructureProperty>
-          <key>cssClass</key>
-          <value></value>
-        </odePagStructureProperty>
-      </odePagStructureProperties>
-      <odeComponents>
-        <odeComponent>
-          <odePageId>20261229111816QWADVC</odePageId>
-          <odeBlockId>20261229111816OHOUQO</odeBlockId>
-          <odeIdeviceId>20261228191913KDRHTA</odeIdeviceId>
-          <odeIdeviceTypeName>text</odeIdeviceTypeName>
-          <htmlView><![CDATA[<div class="exe-text-template"><div class="textIdeviceContent">
-            <div class="exe-text-activity">
-                <div><p>La diversidad de formas, estructuras y estrategias de vida que encontramos en la naturaleza plantea una pregunta fascinante: ¿cómo han surgido todas ellas?</p>
-<p>La evolución no sigue un plan previo ni se dirige hacia un destino determinado. Opera sobre organismos que ya poseen una historia, una arquitectura genética y unos mecanismos de desarrollo condicionados por su pasado evolutivo.</p>
-<p>Las leyes físicas y químicas, la organización de los seres vivos y sus interacciones con el ambiente delimitan un espacio de posibilidades. Pero no determinan un único camino.</p>
-<p>Dentro de ese espacio, la aparición de variación, la herencia, los procesos estocásticos, la selección natural y las circunstancias históricas pueden dar lugar a trayectorias evolutivas muy diferentes.</p>
-<p>La historia de la vida es el resultado de esa combinación de azar, condicionantes y oportunidades.</p>
-<p><br></p><p class="clearfix"></p></div>
-            </div></div></div>]]></htmlView>
-          <jsonProperties><![CDATA[{"ideviceId":"20261228191346EGVFKR","textInfoDurationInput":"","textInfoDurationTextInput":"Duración","textInfoParticipantsInput":"","textInfoParticipantsTextInput":"Agrupamiento","textTextarea":"<p>La diversidad de formas, estructuras y estrategias de vida que encontramos en la naturaleza plantea una pregunta fascinante: ¿cómo han surgido todas ellas?</p>\n<p>La evolución no sigue un plan previo ni se dirige hacia un destino determinado. Opera sobre organismos que ya poseen una historia, una arquitectura genética y unos mecanismos de desarrollo condicionados por su pasado evolutivo.</p>\n<p>Las leyes físicas y químicas, la organización de los seres vivos y sus interacciones con el ambiente delimitan un espacio de posibilidades. Pero no determinan un único camino.</p>\n<p>Dentro de ese espacio, la aparición de variación, la herencia, los procesos estocásticos, la selección natural y las circunstancias históricas pueden dar lugar a trayectorias evolutivas muy diferentes.</p>\n<p>La historia de la vida es el resultado de esa combinación de azar, condicionantes y oportunidades.</p>\n<p><br /></p>","textFeedbackInput":"Mostrar retroalimentación","textFeedbackTextarea":""}]]></jsonProperties>
           <odeComponentsOrder>1</odeComponentsOrder>
           <odeComponentsProperties>
             <odeComponentsProperty>
