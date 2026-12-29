@@ -1,0 +1,309 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<theme>
+    <name>evolit</name>
+    <title>EVOLIT</title>
+    <version>1.44.0</version>
+    <compatibility>4.0.6</compatibility>
+    <author>Cedec — INTEF</author>
+    <license>Creative Commons BY-SA 4.0</license>
+    <license-url>http://creativecommons.org/licenses/by-sa/4.0/</license-url>
+    <description>A web-accessibility–focused style for eXeLearning 4, designed for Primary Education and early readers. Developed by Ignacio Gros for Cedec. Designed by Cedec and Ignacio Gros.
+
+iDevice icons by Francisco Javier Pulido Cuadrado, and new adaptations by eXeLearning, under the same license as this style (Creative Commons BY-SA 4.0, http://creativecommons.org/licenses/by-sa/4.0/).
+
+Andika (text), licensed under the SIL Open Font License, Version 1.1 (https://openfontlicense.org/open-font-license-official-text/). Copyright: SIL Global (https://software.sil.org/andika/). The full license text is included in theme/fonts/OFL.txt.
+
+Navigation icons (theme/img/icons.png), attachment icons (theme/img/clip.png, theme/img/clip_on.png), external link icon (theme/img/external_link.svg) and message block icons (theme/img/icon_info.png, icon_success.png, icon_warning.png, icon_alert.png, icon_danger.png and icon_download.png) based on Material Icons by Google (https://fonts.google.com/icons), under the 2.0 version of the Apache License (https://www.apache.org/licenses/LICENSE-2.0.html).
+
+Decorative images (theme/img/deco_bar.svg, theme/img/deco_nav.svg and theme/img/deco_corner.svg) created for this style by Ignacio Gros, inspired by the original design by Cedec, under the same license as this style (Creative Commons BY-SA 4.0).
+
+Creative Commons license badges (theme/img/licenses.gif): trademarks of Creative Commons (https://creativecommons.org/policies/), shown only to identify the license of the content. They are not covered by the license of this style.
+
+INSTITUTIONAL LOGOS — ALL RIGHTS RESERVED, NOT COVERED BY THE LICENSE OF THIS STYLE. The files theme/img/mefpd.png, theme/img/mefpd_sm.png, theme/img/intef.png, theme/img/cedec.png, theme/img/cedec_sm.png and theme/img/favicon.ico reproduce the corporate identity of the Ministerio de Educación, Formación Profesional y Deportes, of the Instituto Nacional de Tecnologías Educativas y de Formación del Profesorado (INTEF) and of the Centro Nacional de Desarrollo Curricular en Sistemas no Propietarios (Cedec). They are trademarks of their respective owners and are included here solely to identify the institutions that publish this style. They may not be used, reproduced, distributed or modified — on their own or as part of a derivative work — without the express written authorization of their owners. Anyone reusing this style for their own materials must replace or remove them: setting the "logos" switch in theme/style.js to false drops the band entirely.
+
+EVOLIT is a visual adaptation of the Kids eXeLearning style. The original
+Kids structure, responsive layout, navigation behavior, JavaScript functions,
+iDevice styling framework and accessibility mechanisms have been retained.
+The color palette and decorative motifs have been adapted for EVOLIT.
+Original Kids style attribution: Ignacio Gros / Cedec — INTEF.
+This derivative is distributed under Creative Commons BY-SA 4.0.
+Institutional logos are disabled in style.js and are not displayed.
+
+
+EVOLIT 1.4: the visual changes are restricted to the left contents/navigation
+column. Its background uses a texture derived from the supplied project logo,
+with the central radial emblem removed. The isolated tree mark is displayed
+at the bottom. Active navigation links use a rounded aqua highlight; links
+remain white with a clear hierarchy. The original Kids JavaScript and all
+non-sidebar layout/content rules are retained.
+
+
+EVOLIT 1.5: replaces the temporary raster sidebar decorations with the two
+original project SVG assets. The books pattern is recolored to a subtle aqua
+stroke and the phylogenetic tree is recolored turquoise. Both are applied only
+as background layers to #siteNav; the tree does not occupy layout space.
+The Kids JavaScript, navigation behavior, main content area and all other
+theme styles remain unchanged.
+
+
+EVOLIT 1.6: fixes the fill color of the tree emblem paths, increases the
+visibility of the original book-pattern SVG while keeping it subtle, and
+adds a robust package-title fallback for the eXeLearning 4.0.6 preview top bar.
+Only the sidebar decorations and top-bar title rendering are adjusted;
+the main content area and Kids navigation behavior remain unchanged.
+
+
+EVOLIT 1.7: increases the visibility of the books background texture to a
+medium-high level and changes the top navigation bar to deep turquoise
+(#087f80), distinguishing it from the darker left contents column. No other
+navigation behavior or main content styling is intentionally changed.
+
+
+EVOLIT 1.8: replaces the upper-right page decoration (the branching motif)
+with a minimalist teal line illustration based on the supplied lizard image.
+The illustration is integrated as a transparent PNG background in the page
+header area. The left sidebar's books texture and phylogenetic tree, all
+navigation behavior, the top bar and main content styling are retained.
+
+
+EVOLIT 1.9: reduces the upper-right lizard illustration to 40% of its prior
+display size and softens it with alpha transparency; increases the books
+background pattern to high visibility; explicitly applies the EVOLIT accent
+color token to the top navigation/title bar with white title lettering.
+The Kids navigation behavior and main educational content layout are retained.
+
+
+EVOLIT 1.10: removes the turquoise evolutionary branch lines and dots around
+the lizard in the upper-right page decoration. The isolated lizard illustration
+replaces the previous composite artwork. Existing 1.9 sizing, transparency,
+accent-colored top bar, book texture, sidebar tree and Kids behavior are retained.
+
+
+EVOLIT 1.11: replaces the lower sidebar phylogenetic tree decoration with
+the supplied turquoise dandelion, positioned toward the lower-right area of
+the left navigation column. Adds the extracted white EVOLIT emblem before
+the package title in the top bar. The top bar receives inset rounded corners
+matching the supplied reference while retaining the existing accent color,
+title and navigation controls. The book texture remains at maximum intensity.
+
+
+EVOLIT 1.12: removes the EVOLIT emblem from the top bar and changes the
+top navigation bar to light turquoise (#70d8cf). The title and controls use
+deep teal for contrast. Other style elements and Kids behavior are retained.
+
+
+EVOLIT 1.13: corrects the desktop layout overlap between the rounded top
+navigation bar and the left contents index. The fixed sidebar is shifted down
+by 8px and its available height is reduced by the same amount, preserving
+the existing menu content, styling and navigation behavior.
+
+
+EVOLIT 1.14: fixes the sidebar overlap by positioning the fixed contents
+column below the entire top bar (logo band + bar height + 8px gap), rather
+than 8px from the viewport top. The sidebar height is reduced accordingly.
+The package title is vertically centered against the full rounded top bar.
+All other visual elements and Kids navigation behavior are retained.
+
+
+EVOLIT 1.15: replaces the failed incremental sidebar offsets with a coherent
+desktop layout modeled on the working Zen style. The top bar is 82px high,
+inset 4px with 18px corners. The sidebar wrapper is fixed while #siteNav
+flows inside it with a 94px top margin, 4px left margin, 300px width,
+height calc(100vh - 98px), and 12px corners. Main content and footer offsets
+are matched to the 300px menu. Mobile uses a non-fixed stacked layout.
+EVOLIT colors, books texture, dandelion, lizard, title and Kids behavior remain.
+
+
+EVOLIT 1.16: layout repaired using the actual exported eXeLearning 4.0.6
+HTML structure from the user's project. The navigation is #siteNav directly
+inside .exe-content; no #sidebar-nav wrapper exists. Removes the erroneous
+94px margin and fictitious wrapper positioning. Retains Kids' fixed #siteNav
+behavior, aligns the 300px menu, content rail and page padding, reserves the
+full header height, and restores the menu/dark-mode togglers above the rounded
+bar using the correct stacking order. Mobile navigation remains stacked.
+
+
+EVOLIT 1.17: styles the actual #siteNav element as a standalone rounded
+petroleum-green card, following the Zen index-card geometry while preserving
+EVOLIT's books texture and link styling. Adds outer spacing, clips the texture
+to the rounded card, removes the continuous sidebar rail, and coordinates
+the content offset. The dandelion asset is removed from the package and is
+not referenced by the stylesheet. Header and main content design are retained.
+
+
+EVOLIT 1.18: positions the native Kids dark-mode toggle to the left of the
+Previous navigation button on wide screens, using the Zen spacing geometry.
+The original #darkModeToggler element and sprite behavior are preserved, so
+the icon continues to switch between moon and sun when dark mode is toggled.
+A compact-width rule retains the native compact control arrangement.
+
+
+EVOLIT 1.19: removes the lizard header illustration and its image asset.
+Increases the book-pattern SVG stroke opacity from 16% to 40% so the books
+are more visible within the petroleum-green index card. Other layout,
+navigation controls, colors and Kids behavior are retained.
+
+
+EVOLIT 1.20: harmonizes the top navigation bar with the EVOLIT palette.
+The bar changes to medium teal (#087F80), the project title and navigation
+controls use white, and navigation buttons retain subtle translucent white
+surfaces. Index card, book texture, content panels, page highlighting,
+responsive behavior, and native moon/sun toggle behavior are retained.
+
+
+EVOLIT 1.21: applies proposal B to the top navigation bar. The bar is pale
+aqua (#DDF2EF), title/menu/theme controls use deep teal (#07575A), Previous
+uses a white surface, and Next uses accent teal (#087F80). Responsive title
+font sizing is added to reduce truncation without changing the navigation
+structure. Index, book texture, content styling, and native moon/sun behavior
+are otherwise retained.
+
+
+EVOLIT 1.22: applies proposal A to the top bar: near-white surface (#F7FBFA),
+thin aqua outline (#B9E2DD), and a 4px turquoise lower accent line (#49BDB3).
+Title and utility icons use deep teal (#07575A). The Previous button uses a
+white surface and explicit deep-teal text/arrow contrast; Next remains teal
+accent (#087F80) with white iconography. Native Kids controls are preserved,
+including the moon/sun mode toggle. Index and content styling are retained.
+
+
+EVOLIT 1.23: fixes contrast for the top-bar menu, native moon/sun toggle,
+and Previous navigation arrow on the pale header. The native controls and
+their event handlers remain intact. The Previous arrow/label and utility
+icons use deep petroleum teal; the Next arrow remains white on the teal
+accent button. Layout, dimensions, index, texture, and content styling are
+otherwise unchanged.
+
+
+EVOLIT 1.24: fixes top-bar icon contrast using a recolored duplicate of the
+native Kids sprite sheet. White sprite glyphs are recolored petroleum while
+their alpha, geometry, and sprite positions remain unchanged. The hamburger,
+moon/sun, and Previous arrow use the recolored sprite; the Next arrow retains
+the original white sprite. No CSS filter is applied to button surfaces, so
+the white Previous button and teal Next button retain their intended fills.
+Native controls and moon/sun state switching are preserved.
+
+
+EVOLIT 1.25: unifies Previous and Next buttons with teal (#087F80) fills,
+white labels and arrows. Removes the stray sprite-sheet strip under Previous
+by clearing the button's background image and rendering only its arrow glyph
+in ::before. Removes the turquoise line below the top bar and increases the
+bar outline to 2px. Header fill, title, utility icons, index, book texture,
+content layout, and native navigation behavior are retained.
+
+
+EVOLIT 1.26: fixes white rectangular blocks inside the Previous button.
+The cause was inherited legacy rules that set white backgrounds on the
+button's child spans and arrow pseudo-element. This version makes those
+inner backgrounds transparent, restores a teal button surface, and uses
+a white arrow and label. Native anchor markup and navigation behavior
+are retained; all other theme styling remains unchanged.
+
+
+EVOLIT 1.27: changes the top navigation bar to soft dusty aqua (#D5ECE8)
+with a slightly stronger aqua outline (#B5DFD9), to harmonize the petroleum
+index and pale content area in both index-visible and index-hidden states.
+The title and utility icons remain petroleum; both navigation buttons remain
+teal (#087F80) with white labels and arrows. Other theme components are kept.
+
+
+EVOLIT 1.28: integrates the supplied EVOLIT phylogenetic-tree symbol in
+two decorative placements. A complete turquoise emblem (medium intensity)
+appears at the bottom of the left index card. A second oversized turquoise
+watermark appears partially clipped at the upper-right of the content area,
+with approximately 60% of its square artwork visible and 15% opacity.
+Both are raster derivatives of the supplied transparent SVG. The book
+texture, index geometry, aqua header, navigation controls, content styling,
+and native Kids behavior are retained. The decorative marks are hidden on
+narrow screens to protect the responsive layout.
+
+
+EVOLIT 1.29: fixes the missing upper-right tree watermark. Version 1.28
+positioned the image as a background on main.page, whose effective width
+can extend beyond the viewport because of the layout's left/right padding.
+The watermark is now a fixed decorative pseudo-element anchored to the
+visible viewport's right edge, with 60% of its 440px width visible. Its
+15% image opacity, turquoise color, index emblem, book texture, header,
+buttons, and content styling are retained. The mark is hidden on mobile.
+
+
+EVOLIT 1.30: repositions the upper-right content watermark while retaining
+its original 440x440px dimensions and 15% opacity. It is now fully inside
+the visible viewport, with a 24px right margin and a 154px top offset
+(below the preview navigation bar). The index logo, book texture, header,
+navigation buttons, content styling, and responsive behavior are retained.
+
+
+EVOLIT 1.31: applies the approved option A for the phylogenetic-tree
+watermark. The 440x440px symbol is moved inward to the upper-right of the
+main content viewport, beside the page heading, rather than being pushed
+off the right edge. The watermark alpha is increased from 15% to 20%.
+The content cards remain layered above it to preserve text readability.
+The full index emblem, book texture, header, navigation, and all other
+theme styling are retained. The decorative watermark remains hidden on
+narrow screens.
+
+
+EVOLIT 1.32: applies option C. The 440x440px turquoise phylogenetic
+symbol is anchored to the page title header (.exe-content .page-header),
+not to the viewport or the overall page. The header clips the decorative
+image, leaving a recognizable partial view in the upper-right title area
+and preventing iDevices from covering it. The watermark asset retains
+20% opacity. The full index emblem, book texture, top navigation bar,
+buttons, and remaining theme styling are preserved. The decoration is
+hidden on narrow screens.
+
+
+EVOLIT 1.33: compacts the page title header to reduce the vertical gap
+before the first iDevice. The header no longer reserves extra height for
+the decorative tree: the 440x440px artwork remains absolutely positioned
+and clipped within the header. Header bottom spacing is set to a compact
+24px plus 26px separation before content; title spacing is tightened.
+The book texture, index emblem, navigation bar, buttons, colors, and
+content card styling are otherwise retained.
+
+
+EVOLIT 1.34: restores the two decorative logo assets on narrow/mobile
+screens only. The index tree is displayed at 112x112px at the lower-right
+of the navigation panel, with bottom space reserved so it does not cover
+menu links. The page-header watermark is displayed at 210x210px in the
+upper-right of the title area. Desktop rules and all existing theme
+styling remain unchanged.
+
+
+EVOLIT 1.35: improves mobile navigation controls. The native moon/sun
+toggle is positioned relative to the navigation bar and vertically
+centered, avoiding its previous off-screen placement. On narrow phones,
+Previous/Next become balanced 54x52px rounded-square icon buttons with
+centered typographic arrows instead of the misaligned sprite tiles.
+On wider mobile screens, labels remain visible with clean arrow icons.
+Native navigation links and the moon/sun state-switching behavior remain
+intact. All non-mobile theme styling and logos are retained.
+
+
+EVOLIT 1.36: adds a vertical evolutionary timeline to the top-level
+navigation items. The line and circular nodes are CSS pseudo-elements
+attached to the existing #siteNav list and links, preserving the native
+eXeLearning navigation structure, link destinations, active-page state,
+and dropdown behavior. Active links use the existing aqua capsule style.
+Responsive sizing is included for mobile screens.
+
+
+EVOLIT 1.37: on mobile screens, replaces typographic navigation arrows with
+simple white leaf silhouettes. The pointed end of each leaf indicates the
+navigation direction (left for Previous, right for Next). Existing button
+behavior, mobile moon/sun alignment, desktop navigation, index texture,
+logos, and content styling are retained.
+
+
+EVOLIT 1.38: replaces the previous/next arrow glyphs with the user-provided leaf icon on desktop and mobile. The original right-facing leaf is used for Next; a horizontal mirror is used for Previous. The icon is recolored white for contrast on the petroleum-teal navigation buttons. Existing labels, button positions, moon/sun toggle, and responsive layout are retained.
+
+
+EVOLIT 1.39: removes decorative bullets/nodes and connector lines from the contents index. Native navigation links, active-page highlight, nested navigation, book texture, logo assets, responsive behavior and navigation controls remain. Superseded 1.37 SVG leaf navigation files were removed; 1.38 PNG leaf icons remain in use for Previous/Next.
+
+
+EVOLIT 1.40: adds the supplied curled lizard illustration as a compact decorative marker before the main page heading, and the supplied dandelion-seed illustration before the page-level content heading. Both assets are cropped to their visible artwork, recolored to the EVOLIT teal/aqua palette, and scaled responsively. Existing Kids navigation, content layout, controls and iDevice behavior are retained.</description>
+</theme>
+<!-- EVOLIT 1.41: removes the lizard and dandelion title bullets; all other styling remains unchanged. -->
+
+<!-- EVOLIT 1.44: simplified top-bar DOM setup and rebuilt its layout as one aligned Flexbox row. -->
