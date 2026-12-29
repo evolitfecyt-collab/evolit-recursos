@@ -1,0 +1,4452 @@
+/*!
+ * eXeLearning v4+ Kids Style File
+ * ----------------------
+ * Author: Ignacio Gros
+ * Project: eXeLearning.net
+ *
+ * This CSS file is part of a style for eXeLearning.
+ * Licensed under Creative Commons Attribution-ShareAlike (CC BY-SA).
+ *
+ * Note: The style's config.xml contains additional information
+ *       about materials (images, fonts, logos, etc.) created by third
+ *       parties and included in this style. The institutional logos are
+ *       trademarks and may not be reused without written permission.
+ */
+
+/* Typefaces */
+@font-face {
+    font-family: "Andika";
+    src: url(fonts/Andika-Regular.woff2) format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: "Andika";
+    src: url(fonts/Andika-Italic.woff2) format("woff2");
+    font-weight: 400;
+    font-style: italic;
+    font-display: swap;
+}
+@font-face {
+    font-family: "Andika";
+    src: url(fonts/Andika-Bold.woff2) format("woff2");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: "Andika";
+    src: url(fonts/Andika-BoldItalic.woff2) format("woff2");
+    font-weight: 700;
+    font-style: italic;
+    font-display: swap;
+}
+
+/* Color palette */
+:root {
+    /* Header geometry */
+    --exe-bar-height: 84px; /* .nav-buttons */
+    --exe-logos-height: 0px; /* Institutional logo band */
+    /* Typefaces */
+    --exe-font: "Andika", Arial, Verdana, Helvetica, sans-serif;
+    --exe-font-mono: ui-monospace, "Cascadia Mono", Consolas, "DejaVu Sans Mono",
+        monospace;
+    /* Brand: teal */
+    --exe-teal-dark: #075b5d; /* Top bar, page counter, search button */
+    --exe-teal: #087f80; /* Accent: titles, buttons, components */
+    --exe-teal-hover: #056568;
+    --exe-teal-deep: #064f52; /* Text on the light teal surface */
+    /* Brand: orange */
+    --exe-orange: #087f80; /* Links, and the current page in the menu */
+    --exe-orange-hover: #056568;
+    --exe-orange-deep: #075b5d; /* Text on the tinted menu surface */
+    --exe-orange-light: #49bdb3; /* Non-text accents only */
+    --exe-orange-vivid: #087f80; /* Current page in the menu, on --exe-orange-surface only */
+    --exe-orange-surface: #d9f1ee; /* Current page in the menu */
+    /* Text */
+    --exe-ink: #123d40; /* Headings */
+    --exe-text: #29494b; /* Body text */
+    --exe-text-soft: #597577; /* Secondary text */
+    --exe-text-muted: #607678; /* Breadcrumbs */
+    --exe-text-faint: #9ab5b3; /* Breadcrumb separator */
+    /* Surfaces */
+    --exe-bg: #f3fbfa;
+    --exe-surface: #e5f4f2; /* Footer, menu panel */
+    --exe-surface-hover: #d3ebe8; /* Menu hover */
+    --exe-surface-accent: #d8efeb; /* Box head, tables, effects */
+    --exe-surface-accent-hover: #c7e7e2;
+    /* Borders */
+    --exe-border: #c8e1de;
+    --exe-border-soft: #dceae8; /* False left column divider */
+    --exe-border-accent: #b5ded8;
+    --exe-border-accent-strong: #8ccdc5; /* Table grid */
+    --exe-border-faint: #d4e7e4;
+    --exe-block-info: #087f80;
+    --exe-block-info-surface: #def3f1;
+    --exe-block-success: #276d60;
+    --exe-block-success-surface: #e0f3ed;
+    --exe-block-warning: #80651d;
+    --exe-block-warning-surface: #f5f0d9;
+    --exe-block-alert: #087f80;
+    --exe-block-alert-surface: #e3f4f1;
+    --exe-block-danger: #8c3e48;
+    --exe-block-danger-surface: #f4e8e9;
+}
+
+/* Institutional logo band */
+body.logos {
+    --exe-logos-height: 48px;
+}
+
+/* Common definitions */
+body.exe-export {
+    background: var(--exe-bg);
+}
+.exe-content {
+    font-family: var(--exe-font);
+    line-height: 1.6;
+    font-size: 1.05em;
+    color: var(--exe-text);
+    background: var(--exe-bg);
+}
+body.exe-export input,
+body.exe-export select,
+body.exe-export textarea {
+    font-family: var(--exe-font);
+    font-size: 1em;
+}
+body.exe-export .pre-code,
+body.exe-export .highlighted-code,
+.exe-content pre,
+.exe-content code {
+    font-family: var(--exe-font-mono);
+    font-size: 0.9em;
+    border-radius: 0;
+}
+body#tinymce {
+    font-family: var(--exe-font);
+    line-height: 1.5;
+    font-size: 1.05em;
+}
+.exe-content p {
+    margin: 1em 0;
+}
+.exe-content a {
+    color: var(--exe-orange);
+    text-decoration: none;
+}
+/* Attachment links */
+.exe-content a.exe-attachment-link {
+    background: url(img/clip.png) no-repeat 0 50%;
+    padding-left: 20px;
+    background-size: 16px auto;
+    margin: 0 2px;
+}
+.exe-content a.exe-attachment-link.tmp,
+.exe-content a.exe-attachment-link:hover,
+.exe-content a.exe-attachment-link:focus {
+    background-image: url(img/clip_on.png);
+}
+.exe-content a:hover,
+.exe-content a:focus {
+    color: var(--exe-orange-hover);
+    text-decoration: underline;
+}
+/* Figure captions */
+.exe-content .figcaption {
+    text-align: center;
+}
+
+/* External links */
+.exe-content a.exe-external-link {
+    background: url(img/external_link.svg) no-repeat right 40%;
+    padding-right: 17px;
+}
+.exe-content figcaption a.exe-external-link {
+    background: none;
+    padding-right: 0;
+}
+.box-content a {
+    text-decoration: underline;
+}
+.box-content a:hover {
+    text-decoration: none;
+}
+.box-content a:focus {
+    text-decoration: underline;
+}
+.box-content a:focus-visible {
+    --bs-focus-ring-color: var(--exe-teal);
+}
+
+/* Quotations */
+.exe-content :is(.exe-quote-cite, .styled-qc) {
+    max-width: 40em;
+    margin: 1.5em auto;
+    padding: 0.35em 0 0.35em 1.5em;
+    border-left: 5px solid var(--exe-orange);
+    font-family: var(--exe-font);
+    font-size: 1.05em;
+    line-height: 1.6;
+}
+.exe-content :is(.exe-quote-cite, .styled-qc) p {
+    font-style: italic;
+    margin: 0 0 0.8em;
+}
+.exe-content :is(.exe-quote-cite, .styled-qc) p:last-of-type {
+    margin-bottom: 0;
+}
+/* Quote with authorship: the opening mark hangs in the left gutter */
+.exe-content .styled-qc {
+    padding-left: 3em;
+}
+.exe-content .styled-qc:before {
+    color: var(--exe-orange);
+    font-size: 3.5em;
+    line-height: 1;
+    left: 14px;
+    top: -2px;
+}
+.exe-content .exe-quote-cite cite {
+    color: var(--exe-text-soft);
+    font-style: normal;
+    font-size: 0.9em;
+    margin-top: 1em;
+}
+.exe-content .exe-quote-cite cite:before {
+    content: "\2014\00a0";
+}
+@media (max-width: 576px) {
+    .exe-content .styled-qc {
+        padding-left: 2.25em;
+    }
+    .exe-content .styled-qc:before {
+        font-size: 2.75em;
+        left: 10px;
+    }
+}
+
+/* Effects: accordion */
+.exe-content .exe-accordion {
+    width: 100%;
+    margin: 1.5em 0;
+    border: 0;
+    background: none;
+    box-shadow: none !important; /* JS writes a shadow tinted with the title color */
+}
+.exe-content .fx-accordion-section .fx-accordion-title {
+    background: var(--exe-surface-accent);
+    border: 1px solid var(--exe-border);
+    border-color: var(--exe-border) !important; /* JS writes it inline */
+    border-radius: 10px;
+    margin-top: 10px;
+    padding: 14px 60px 14px 20px;
+    position: relative;
+    transition: background 0.3s ease;
+}
+.exe-content .fx-accordion-title-0 {
+    margin-top: 0;
+}
+.exe-content .fx-accordion-section .fx-accordion-title:hover,
+.exe-content .fx-accordion-section .fx-accordion-title:focus-visible {
+    background: var(--exe-surface-accent-hover);
+    border-color: var(--exe-border-faint) !important; /* JS writes border-color inline */
+}
+.exe-content .fx-accordion-section .fx-accordion-title.active {
+    background: var(--exe-bg);
+    border-bottom: 0;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+}
+.exe-content .fx-accordion-title h2 {
+    color: var(--exe-teal-deep);
+    font-size: 1.05em;
+    padding-right: 0;
+    margin: 0;
+}
+.exe-content .fx-accordion-title:hover h2,
+.exe-content .fx-accordion-title:focus-visible h2 {
+    color: var(--exe-ink);
+}
+.exe-content .fx-accordion-title.active h2 {
+    color: var(--exe-teal);
+}
+.exe-content .fx-accordion-title:after {
+    content: "";
+    width: 32px;
+    height: 32px;
+    display: block;
+    position: absolute;
+    top: 50%;
+    right: 14px;
+    margin-top: -16px;
+    background: url(img/icons.png) no-repeat -192px 50%; /* Cell 6 at auto 32px */
+    background-size: auto 32px;
+    opacity: 0.75;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+    transform: rotate(180deg);
+}
+.exe-content .fx-accordion-title:hover:after,
+.exe-content .fx-accordion-title:focus-visible:after {
+    opacity: 1;
+}
+.exe-content .fx-accordion-title.active:after {
+    transform: rotate(0);
+}
+.exe-content .fx-accordion-content {
+    color: var(--exe-text);
+    background: var(--exe-bg);
+    border: 1px solid var(--exe-border);
+    border-top: 0;
+    border-radius: 0 0 10px 10px;
+    margin-top: 0;
+    padding: 4px 20px 12px 20px;
+}
+
+/* Effects: tabs */
+.exe-content .exe-tabs {
+    width: 100%;
+    margin: 1.5em 0;
+}
+.exe-content .exe-tabs .fx-tabs {
+    border-bottom: 1px solid var(--exe-border);
+}
+.exe-content .exe-tabs .fx-tabs a {
+    padding: 12px 20px;
+    color: var(--exe-text-soft);
+    font-weight: 700;
+    border-radius: 6px 6px 0 0;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+.exe-content .exe-tabs .fx-tabs a:hover,
+.exe-content .exe-tabs .fx-tabs a:focus {
+    background: var(--exe-surface-accent);
+    color: var(--exe-teal-hover);
+}
+.exe-content .exe-tabs .fx-tabs .fx-current a {
+    background: none;
+    color: var(--exe-teal);
+    box-shadow: inset 0 -3px 0 var(--exe-teal);
+}
+.exe-content .exe-tabs .fx-tab-content {
+    background: var(--exe-surface-accent);
+    padding: 20px 24px;
+    border-radius: 0 0 10px 10px;
+}
+.exe-content .exe-tabs .fx-default-panel {
+    border-radius: 0 0 10px 10px;
+}
+
+/* Effects: pagination and carousel controls */
+.exe-content .exe-paginated,
+.exe-content .exe-carousel {
+    width: 100%;
+    margin: 1.5em 0;
+}
+.exe-content .fx-pagination {
+    margin: 0 0 12px 0;
+}
+.exe-content .fx-carousel-pagination {
+    margin: 12px 0 0 0;
+}
+.exe-content .fx-pagination a {
+    background: none;
+    color: var(--exe-teal);
+    font-weight: 700;
+    min-width: 34px;
+    padding: 5px 10px;
+    border-radius: 6px;
+    box-shadow: inset 0 0 0 1px var(--exe-border-accent);
+    transition: background 0.3s ease;
+}
+.exe-content .fx-pagination a:hover,
+.exe-content .fx-pagination a:focus {
+    background: var(--exe-surface-accent-hover);
+    color: var(--exe-teal-hover);
+}
+.exe-content .fx-pagination .fx-current a,
+.exe-content .fx-pagination .fx-current a:hover,
+.exe-content .fx-pagination .fx-current a:focus {
+    background: var(--exe-teal-dark);
+    color: #ffffff;
+    box-shadow: none;
+}
+.exe-content .fx-pagination .fx-disabled {
+    opacity: 1;
+}
+.exe-content .fx-pagination .fx-disabled a {
+    color: var(--exe-text-faint);
+    box-shadow: inset 0 0 0 1px var(--exe-border);
+    background: none;
+}
+.exe-content .fx-page-content,
+.exe-content .fx-carousel-content {
+    background: var(--exe-surface-accent);
+    padding: 8px 24px;
+    border-radius: 10px;
+}
+.exe-content .fx-page-content > h2:first-child,
+.exe-content .fx-carousel-content > h2:first-child {
+    color: var(--exe-teal);
+    margin-top: 0.667em;
+}
+/* Carousel arrows */
+.exe-content .fx-carousel-pagination .fx-carousel-prev-next a {
+    width: 44px;
+    height: 44px;
+    line-height: 44px;
+    font-size: 20px;
+    border-radius: 22px;
+    text-indent: 0;
+    text-align: center;
+    padding: 0;
+    min-width: 0;
+}
+.exe-content .fx-carousel-pagination .fx-carousel-next a {
+    text-indent: 0;
+}
+/* Focus ring (exe_effects.css draws the one on the effects) */
+.exe-content {
+    --exe-fx-focus-color: var(--exe-teal);
+    --exe-icon-color: var(--exe-teal); /* General icons; the PNGs are full colour */
+}
+.exe-content .exe-dl dt a:focus-visible,
+.exe-content .exe-dl-toggler a:focus-visible {
+    outline: 2px solid var(--exe-teal);
+    outline-offset: 2px;
+}
+
+/* Effects: timeline */
+.exe-content .exe-timeline {
+    color: var(--exe-teal);
+}
+.exe-content div.fx-timeline-container {
+    border-left-width: 1px;
+    margin: 1.5em auto;
+}
+/* JS writes the background inline */
+.exe-content .fx-timeline-major h2 a {
+    background: none !important;
+    color: var(--exe-ink);
+    font-weight: 700;
+    padding: 0;
+    line-height: 1.4;
+}
+.exe-content .fx-timeline-major h2 a:hover,
+.exe-content .fx-timeline-major h2 a:focus {
+    color: var(--exe-teal);
+}
+.exe-content .fx-timeline-major h2 {
+    font-size: 1.15em;
+    margin: 0 0 6px;
+    padding: 0 0 0 22px;
+    position: relative;
+}
+.exe-content .fx-timeline-major h2:before {
+    content: "";
+    position: absolute;
+    left: -5px;
+    top: 0.55em;
+    width: 9px;
+    height: 9px;
+    margin-left: 0;
+    border-radius: 50%;
+    background: var(--exe-teal);
+}
+.exe-content .fx-timeline-minor h3 {
+    font-size: 1em;
+    font-weight: 700;
+    margin: 4px 0 10px;
+    padding-left: 22px;
+    white-space: normal;
+}
+.exe-content .fx-timeline-major h3:before {
+    content: "";
+    margin: 0;
+}
+.exe-content .exe-timeline p,
+.exe-content .fx-timeline-event {
+    color: var(--exe-text);
+}
+.exe-content .fx-timeline-event {
+    padding-left: 22px;
+}
+/* JS writes color inline as rgba(tone, .8), which falls under AA on white */
+.exe-content .fx-timeline-event-trigger a {
+    color: var(--exe-teal) !important;
+}
+.exe-content .fx-timeline-event-trigger a:hover,
+.exe-content .fx-timeline-event-trigger a:focus {
+    color: var(--exe-teal-hover) !important; /* Same inline color */
+}
+/* JS writes background-color inline */
+.exe-content .fx-timeline-container a.fx-timeline-expand {
+    background-color: var(--exe-teal-dark) !important;
+    color: #ffffff;
+    border-radius: 6px;
+    padding: 6px 12px;
+    font-weight: 700;
+}
+.exe-content .fx-timeline-container a.fx-timeline-expand:hover,
+.exe-content .fx-timeline-container a.fx-timeline-expand:focus {
+    background-color: var(--exe-teal-hover) !important;
+    opacity: 1;
+}
+
+/* Definition lists */
+.exe-content .exe-dl {
+    color: var(--exe-teal);
+    margin-left: 0;
+}
+.exe-content .exe-dl dt a {
+    color: var(--exe-teal);
+    font-weight: 700;
+}
+.exe-content .exe-dl dt a:hover,
+.exe-content .exe-dl dt a:focus {
+    color: var(--exe-teal-hover);
+    text-decoration: none;
+}
+.exe-content .exe-dl .icon {
+    border-radius: 4px;
+    margin-right: 0.75em;
+}
+.exe-content .exe-dl dd {
+    color: var(--exe-text);
+    border-left: 1px solid var(--exe-border-accent);
+    padding-left: 1em;
+}
+.js .exe-content .exe-dl dd {
+    margin: 0.6em 1em 1.2em 9px;
+}
+.exe-content .exe-dl-toggler a {
+    color: var(--exe-orange);
+}
+.exe-content .exe-dl-toggler a:hover,
+.exe-content .exe-dl-toggler a:focus {
+    color: var(--exe-orange-hover);
+}
+
+/* Message blocks */
+.exe-content
+    :is(
+        .exe-block-info,
+        .exe-block-success,
+        .exe-block-warning,
+        .exe-block-alert,
+        .exe-block-danger,
+        .exe-block-download
+    ) {
+    color: var(--exe-text);
+    border: 0;
+    border-radius: 0 6px 6px 0;
+    padding: 1em 1.25em;
+    margin: 1em 0;
+}
+.exe-content
+    :is(
+        .exe-block-info,
+        .exe-block-success,
+        .exe-block-warning,
+        .exe-block-alert,
+        .exe-block-danger,
+        .exe-block-download
+    )
+    > :first-child {
+    margin-top: 0;
+}
+.exe-content
+    :is(
+        .exe-block-info,
+        .exe-block-success,
+        .exe-block-warning,
+        .exe-block-alert,
+        .exe-block-danger,
+        .exe-block-download
+    )
+    > :last-child {
+    margin-bottom: 0;
+}
+.exe-content .exe-block-info {
+    background: var(--exe-block-info-surface);
+    box-shadow: inset 3px 0 0 var(--exe-block-info);
+}
+.exe-content .exe-block-success {
+    background: var(--exe-block-success-surface);
+    box-shadow: inset 3px 0 0 var(--exe-block-success);
+}
+.exe-content .exe-block-warning {
+    background: var(--exe-block-warning-surface);
+    box-shadow: inset 3px 0 0 var(--exe-block-warning);
+}
+.exe-content .exe-block-alert {
+    background: var(--exe-block-alert-surface);
+    box-shadow: inset 3px 0 0 var(--exe-block-alert);
+}
+.exe-content .exe-block-danger {
+    background: var(--exe-block-danger-surface);
+    box-shadow: inset 3px 0 0 var(--exe-block-danger);
+}
+.exe-content
+    :is(
+        .exe-block-info,
+        .exe-block-success,
+        .exe-block-warning,
+        .exe-block-alert,
+        .exe-block-danger,
+        .exe-block-download
+    )
+    :is(a, a:hover, a:focus) {
+    color: var(--exe-orange-hover);
+    text-decoration: underline;
+}
+.exe-content .exe-block-info :is(a, a:hover, a:focus) {
+    color: var(--exe-block-info);
+}
+.exe-content .exe-block-success :is(a, a:hover, a:focus) {
+    color: var(--exe-block-success);
+}
+.exe-content .exe-block-warning :is(a, a:hover, a:focus) {
+    color: var(--exe-block-warning);
+}
+.exe-content .exe-block-alert :is(a, a:hover, a:focus) {
+    color: var(--exe-block-alert);
+}
+.exe-content .exe-block-danger :is(a, a:hover, a:focus) {
+    color: var(--exe-block-danger);
+}
+.exe-content
+    :is(
+        .exe-block-info,
+        .exe-block-success,
+        .exe-block-warning,
+        .exe-block-alert,
+        .exe-block-danger
+    ).exe-block-with-icon,
+.exe-content .exe-block-download {
+    background-repeat: no-repeat;
+    background-position: 1.15em 1.05em;
+    background-size: 24px auto;
+    padding-left: 3.25em;
+}
+.exe-content .exe-block-info.exe-block-with-icon {
+    background-image: url(img/icon_info.png);
+}
+.exe-content .exe-block-success.exe-block-with-icon {
+    background-image: url(img/icon_success.png);
+}
+.exe-content .exe-block-warning.exe-block-with-icon {
+    background-image: url(img/icon_warning.png);
+}
+.exe-content .exe-block-alert.exe-block-with-icon {
+    background-image: url(img/icon_alert.png);
+}
+.exe-content .exe-block-danger.exe-block-with-icon {
+    background-image: url(img/icon_danger.png);
+}
+/* Download blocks: one icon per block, whatever the number of links */
+.exe-content .exe-block-download {
+    background-color: var(--exe-surface-accent);
+    background-image: url(img/icon_download.png);
+    box-shadow: inset 3px 0 0 var(--exe-icon-color);
+}
+
+/* Text iDevice: activity data (duration, grouping). Provisional, tied to the current dl > div.inline markup */
+.exe-content .exe-text-activity > dl {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.5em 1.25em;
+    margin: 0 0 1.1em 0;
+}
+.exe-content .exe-text-activity > dl > div.inline {
+    margin: 0;
+    background: var(--exe-bg);
+    border: 1px solid var(--exe-border);
+    border-left: 3px solid var(--exe-orange);
+    border-radius: 0 6px 6px 0;
+    box-shadow: rgba(149, 157, 165, 0.15) 0px 1px 3px;
+    padding: 0.3em 0.9em 0.3em 1em;
+}
+.exe-content .exe-text-activity > dl > div.inline > dt {
+    color: var(--exe-orange);
+    font-weight: 700;
+    margin: 0;
+}
+.exe-content .exe-text-activity > dl > div.inline > dd {
+    color: var(--exe-ink);
+    margin: 0 0 0 0.5em;
+}
+
+/* Tables */
+.exe-content .exe-table,
+.exe-content .exe-table td,
+.exe-content .exe-table th {
+    border-color: var(--exe-border-accent-strong);
+}
+.exe-content .exe-table tbody tr {
+    background: var(--exe-bg);
+}
+.exe-content .exe-table thead th {
+    background: var(--exe-teal-dark);
+    color: #ffffff;
+    border-color: var(--exe-teal);
+}
+.exe-content .exe-table tr:nth-child(2n-1) td,
+.exe-content .exe-table tbody tr:nth-child(2n-1) th,
+.exe-content .exe-table tbody tr:nth-child(2n) th,
+.exe-content .exe-table thead + tbody tr:nth-child(2n-1) th {
+    background: var(--exe-surface-accent);
+}
+.exe-content .exe-table tbody tr:nth-child(2n-1) th {
+    background: var(--exe-surface-accent-hover);
+}
+.exe-content .exe-table thead + tbody tr:nth-child(2n) th {
+    background: var(--exe-bg);
+}
+
+/* Minimalist tables */
+.exe-content .exe-table-minimalist tr {
+    background: var(--exe-bg);
+}
+.exe-content .exe-table-minimalist thead th,
+.exe-content .exe-table-minimalist caption {
+    border-bottom-color: var(--exe-teal);
+}
+.exe-content .exe-table-minimalist thead th {
+    color: var(--exe-teal-deep);
+}
+.exe-content .exe-table-minimalist td,
+.exe-content .exe-table-minimalist tbody th {
+    border-bottom-color: var(--exe-border-accent-strong);
+    color: var(--exe-text-soft);
+}
+.exe-content .exe-table-minimalist tbody tr:hover td,
+.exe-content .exe-table-minimalist tbody tr:hover th {
+    color: var(--exe-ink);
+}
+.exe-content .exe-table-minimalist tr:nth-child(2n-1) td,
+.exe-content .exe-table-minimalist tbody tr:nth-child(2n-1) th {
+    background: var(--exe-surface-accent);
+}
+
+/* Page header */
+.exe-content .package-header {
+    color: var(--exe-text);
+    position: relative;
+}
+.exe-content .package-header .package-title {
+    color: var(--exe-ink);
+}
+body:has(#teacher-mode-toggler-wrapper) .package-title {
+    padding-right: 100px;
+}
+#teacher-mode-toggler-wrapper {
+    float: right;
+    position: relative;
+    z-index: 100;
+}
+body:has(.package-header #darkModeToggler) #teacher-mode-toggler-wrapper {
+    margin-right: 45px;
+}
+#teacher-mode-toggler-wrapper .form-check-input {
+    filter: grayscale(1);
+}
+#teacher-mode-toggler-wrapper .form-check-input:checked {
+    filter: grayscale(0);
+    background-color: var(--exe-teal);
+    border-color: var(--exe-teal);
+}
+.exe-content .package-title {
+    font-size: 1.2em;
+    margin: 0;
+}
+.exe-content .package-title a,
+.exe-content .package-title a:hover,
+.exe-content .package-title a:focus {
+    color: inherit;
+}
+.exe-content .package-title a {
+    text-decoration: none;
+}
+.exe-content .package-title a:hover {
+    text-decoration: underline;
+}
+.exe-content .package-title a:focus-visible {
+    outline: 2px solid var(--exe-teal);
+    outline-offset: 2px;
+}
+.exe-content .package-subtitle {
+    font-size: 1em;
+    margin: 0.5em 0 0 0;
+    opacity: 0.9;
+}
+.exe-content .page-header {
+    color: var(--exe-ink);
+    padding-top: 20px;
+    border-top: 0;
+    margin-top: 20px;
+}
+.exe-content .page-title {
+    color: var(--exe-ink);
+    font-size: 2.2em;
+    margin: 0;
+    font-weight: 700;
+}
+/* Short accent rule under the page title */
+.exe-content .page-title:not(:empty):after {
+    content: "";
+    display: block;
+    width: 120px;
+    height: 4px;
+    margin-top: 0.4em;
+    background: var(--exe-orange-light);
+    border-radius: 2px;
+}
+/* Content headings. h1 stays oversized: it is the page's own level, not the author's */
+.exe-content h1,
+.exe-content h2,
+.exe-content h3,
+.exe-content h4,
+.exe-content h5,
+.exe-content h6 {
+    font-weight: 700;
+    color: var(--exe-ink);
+    margin-top: 1.2em;
+}
+.exe-content :is(h1, h2, h3, h4, h5, h6):first-child {
+    margin-top: 0;
+}
+.exe-content h1 {
+    font-size: 2.1em;
+    color: var(--exe-teal);
+}
+.exe-content h2 {
+    font-size: 1.5em;
+    color: var(--exe-teal);
+}
+.exe-content h3 {
+    font-size: 1.35em;
+    color: var(--exe-orange-deep);
+}
+.exe-content h4 {
+    font-size: 1.2em;
+}
+.exe-content h5 {
+    font-size: 1.1em;
+}
+.exe-content h6 {
+    font-size: 1.05em;
+}
+/* The effects build their headings from the author's: the component keeps its own ink */
+.exe-content :where(.exe-fx) :is(h1, h2, h3) {
+    color: var(--exe-ink);
+}
+
+/* Page content and common elements (max-width) */
+.exe-export .exe-content {
+    max-width: 1280px;
+    padding: 20px;
+    margin: 0 auto;
+    position: relative;
+}
+
+/* Page counter */
+.exe-content .page-counter {
+    position: absolute;
+    top: 55px;
+    right: 40px;
+    background: none;
+    color: var(--exe-text-soft);
+    font-size: 0.9em;
+    z-index: 99;
+}
+
+/* Boxes / iDevices */
+.exe-content .box {
+    border: 1px solid var(--exe-border-accent);
+    margin: 24px 0;
+    border-radius: 16px;
+    box-shadow: rgba(149, 157, 165, 0.1) 0px 2px 8px;
+}
+.exe-content .box-content {
+    border-top: 1px solid var(--exe-border-accent);
+}
+.exe-content .box-head {
+    border: 0;
+    background: var(--exe-surface-accent);
+    /* Icon (50) + padding (16 x 2) */
+    min-height: 82px;
+    padding: 16px 20px;
+    position: relative;
+    border-top-left-radius: 16px;
+    border-top-right-radius: 16px;
+}
+.exe-content .box-icon {
+    float: left;
+    margin-right: 16px;
+}
+.exe-content .box-head.no-icon {
+    padding-left: 20px;
+}
+.exe-content .box-icon img {
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
+}
+/* General icons: masked span on currentColor. The 1.2 offsets the 20/24 live area */
+.exe-content .box-icon .exe-material-icon,
+#node-content-container.exe-content .box-head .exe-material-icon {
+    width: 45px;
+    height: 45px;
+    color: var(--exe-icon-color);
+    transform: scale(1.2);
+}
+/* iDevice icons in the application */
+#node-content-container.exe-content .box-head .exe-icon img {
+    max-width: none;
+    height: 45px;
+    width: auto;
+    scale: 1;
+    margin-right: -10px;
+}
+.exe-export .box-head .box-title {
+    margin-top: 0;
+    padding-top: 10px;
+    color: var(--exe-teal);
+    font-weight: 700;
+    font-size: 1.55em;
+}
+.exe-export .box-head .box-toggle {
+    position: absolute;
+    right: 16px;
+    top: 16px;
+    border: none;
+    display: block;
+    background: url(img/icons.png) no-repeat -300px 0; /* Cell 6 */
+    background-size: auto 50px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    transition: rotate 0.5s ease;
+}
+.exe-content .box.minimized .box-head {
+    border-radius: 16px;
+}
+.exe-export .box.minimized .box-head .box-toggle {
+    rotate: -180deg;
+}
+.exe-export .box-head .box-toggle span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+.exe-export .box-content {
+    padding: 28px;
+}
+.exe-content .box-content img {
+    border-radius: 8px;
+}
+/* iDevices with no box head (no title, icon or toggler) */
+.exe-export .box.no-header:not(:has(.box-toggle)) .box-head {
+    display: none;
+}
+.exe-export .box.no-header:not(:has(.box-toggle)) .box-content {
+    border-top: 0;
+}
+
+/* Feedback buttons */
+.exe-content input.feedbackbutton,
+.exe-content .iDevice_buttons input[type="button"],
+.exe-content .iDevice_buttons input[type="submit"],
+.exe-content .iDevice_buttons button {
+    border: none;
+    background: var(--exe-teal);
+    color: #ffffff;
+    padding: 0.5em 1em;
+    margin: 0.5em 0;
+    border-radius: 6px;
+    transition: all 1s ease;
+}
+.exe-content input.feedbackbutton:hover,
+.exe-content input.feedbackbutton:focus,
+.exe-content .iDevice_buttons input[type="button"]:hover,
+.exe-content .iDevice_buttons input[type="button"]:focus,
+.exe-content .iDevice_buttons input[type="submit"]:hover,
+.exe-content .iDevice_buttons input[type="submit"]:focus,
+.exe-content .iDevice_buttons button:hover,
+.exe-content .iDevice_buttons button:focus {
+    background: var(--exe-teal-hover);
+}
+/* UDL iDevice buttons */
+.exe-content .exe-udlContent .udl-btn {
+    border-radius: 6px;
+}
+/* Bootstrap buttons */
+.exe-content .btn-primary {
+    --bs-btn-bg: var(--exe-teal);
+    --bs-btn-border-color: var(--exe-teal);
+    --bs-btn-hover-bg: var(--exe-teal-hover);
+    --bs-btn-hover-border-color: var(--exe-teal-hover);
+    --bs-btn-active-bg: var(--exe-teal-hover);
+    --bs-btn-active-border-color: var(--exe-teal-hover);
+}
+
+/* True or false */
+.exe-content .TOFP-QuestionDiv {
+    background: var(--exe-surface-accent);
+}
+.exe-content .TOFP-QuestionDivBlack {
+    background: var(--exe-surface-accent-hover);
+}
+.exe-content .TOFP-Suggestion,
+.exe-content .TOFP-Feedback {
+    background: var(--exe-surface-accent-hover);
+}
+
+/* Site footer */
+#siteFooter {
+    background: var(--exe-surface);
+    color: var(--exe-text);
+    padding: 20px;
+    border: 1px solid var(--exe-border);
+    border-radius: 4px;
+}
+/* Footer links */
+#siteFooter a {
+    color: var(--exe-orange-hover);
+    text-decoration: underline;
+}
+#siteFooter a:hover,
+#siteFooter a:focus {
+    color: var(--exe-orange-hover);
+    text-decoration: none;
+}
+
+/* Licenses */
+#packageLicense {
+    text-align: left;
+    font-size: 0.9em;
+    line-height: 1em;
+    margin-bottom: 1em;
+}
+#packageLicense p {
+    margin: 0;
+}
+#packageLicense .license-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+#packageLicense a {
+    color: var(--exe-text-soft);
+    text-transform: capitalize;
+    display: inline-block;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    max-width: 100%;
+    overflow: hidden;
+    line-height: 15px;
+}
+#packageLicense a:hover,
+#packageLicense a:focus {
+    text-decoration: none;
+    color: var(--exe-orange);
+}
+#packageLicense.propietary {
+    position: absolute;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    height: 0;
+}
+/* Creative Commons badges: seven rows of 100px */
+#packageLicense.cc {
+    padding: 0 20px 0 90px;
+    background: url(img/licenses.gif) no-repeat 0 0;
+}
+#packageLicense.cc-by-sa {
+    background-position: 0 -100px;
+}
+#packageLicense.cc-by-nd {
+    background-position: 0 -200px;
+}
+#packageLicense.cc-by-nc {
+    background-position: 0 -300px;
+}
+#packageLicense.cc-by-nc-sa {
+    background-position: 0 -400px;
+}
+#packageLicense.cc-by-nc-nd {
+    background-position: 0 -500px;
+}
+#packageLicense.cc-0 {
+    background-position: 0 -600px;
+}
+
+/* Website */
+.exe-web-site .exe-content {
+    max-width: none;
+    padding: 0;
+}
+.exe-web-site .main-header,
+.exe-web-site .page-content,
+.exe-web-site #siteFooterContent {
+    max-width: 1280px;
+    margin: 0 auto;
+}
+.exe-web-site .page-content {
+    padding: 0;
+}
+
+/* Breadcrumbs */
+#siteBreadcrumbs {
+    font-size: 0.9em;
+    color: var(--exe-text-muted);
+}
+#siteBreadcrumbs ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+#siteBreadcrumbs li {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: inline;
+}
+#siteBreadcrumbs a {
+    color: var(--exe-teal);
+    text-decoration: none;
+}
+#siteBreadcrumbs a:hover,
+#siteBreadcrumbs a:focus {
+    color: var(--exe-teal-dark);
+}
+#siteBreadcrumbs a img {
+    position: relative;
+    top: -2px;
+}
+#siteBreadcrumbs a:after {
+    content: "\2771";
+    margin: 0 0.6em;
+    color: var(--exe-text-faint);
+}
+#exe-index #siteBreadcrumbs {
+    display: none;
+}
+#siteBreadcrumbsHome:hover img,
+#siteBreadcrumbsHome:focus img {
+    filter: brightness(1.1) saturate(1.1) hue-rotate(350deg);
+}
+#siteBreadcrumbs strong {
+    font-weight: normal;
+    opacity: 0.7;
+}
+.package-header.width-breadcrumbs .package-title,
+.package-header.width-breadcrumbs .package-subtitle {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Navigation menu */
+#skipNav:focus {
+    top: 4px;
+}
+#sidebar-nav.fixed {
+    position: fixed;
+}
+#siteNav {
+    float: left;
+    width: 360px;
+    background: var(--exe-surface);
+}
+@media (min-width: 676px) {
+    #siteNav {
+        position: fixed;
+        min-height: calc(100vh - var(--exe-logos-height) - var(--exe-bar-height));
+        max-height: calc(100vh - var(--exe-logos-height) - var(--exe-bar-height));
+        overflow-y: auto;
+        overflow-x: hidden;
+        padding-bottom: 164px;
+        background: var(--exe-surface) url(img/deco_nav.svg) no-repeat left 20px bottom 24px;
+        background-attachment: local;
+    }
+}
+#siteNav .other-section {
+    display: none; /* Optional (hide subpages) */
+}
+#siteNav ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+#siteNav > ul {
+    margin: 10px 10px 0 10px;
+}
+#siteNav ul ul {
+    margin: 5px 0 0 20px;
+}
+#siteNav li {
+    margin: 0 0 2px 0;
+    padding: 0;
+    list-style: none;
+}
+#siteNav a {
+    color: var(--exe-text);
+    display: block;
+    padding: 10px 16px;
+    background: transparent;
+    border-radius: 6px;
+    transition: background 0.5s ease;
+    position: relative;
+    overflow-wrap: break-word;
+}
+#siteNav a.active {
+    color: var(--exe-orange-vivid);
+    background: var(--exe-orange-surface);
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: inset 3px 0 0 var(--exe-orange-light);
+    border-radius: 0 6px 6px 0;
+}
+#siteNav a:hover,
+#siteNav a:focus {
+    background: var(--exe-surface-hover);
+    color: var(--exe-ink);
+    text-decoration: none;
+    box-shadow: inset 0 0 1px var(--exe-border-faint);
+}
+#siteNav a.active:hover,
+#siteNav a.active:focus {
+    color: var(--exe-orange-deep);
+    box-shadow: inset 3px 0 0 var(--exe-orange-light);
+}
+#siteNav li.current-page-parent > a {
+    box-shadow: inset 2px 0 0 var(--exe-orange);
+    border-radius: 0 6px 6px 0;
+}
+#siteNav li.current-page-parent > a:hover,
+#siteNav li.current-page-parent > a:focus {
+    box-shadow: inset 2px 0 0 var(--exe-orange);
+}
+#siteNav ul ul a {
+    font-size: 0.95em;
+}
+#siteNav ul ul ul a {
+    font-size: 0.9em;
+}
+
+/* Special links */
+#siteNav a.highlighted-link {
+    background: var(--exe-bg);
+    color: var(--exe-teal-deep);
+    box-shadow: inset 0 0 0 1px var(--exe-border-accent);
+    padding: 18px 16px 18px 62px;
+    margin: 8px 0;
+}
+#siteNav a.highlighted-link.active {
+    color: var(--exe-orange);
+    box-shadow: inset 3px 0 0 var(--exe-orange), inset 0 0 0 1px var(--exe-border-accent);
+    border-radius: 0 6px 6px 0;
+}
+#siteNav a.highlighted-link:before {
+    content: "";
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    margin-top: -20px;
+    width: 40px; /* One sprite cell */
+    height: 40px;
+    background: url(img/icons.png) no-repeat -320px 0; /* Cell 8 */
+    background-size: auto 40px;
+}
+#siteNav a.highlighted-link:hover,
+#siteNav a.highlighted-link:focus {
+    background: var(--exe-bg);
+    box-shadow: inset 0 0 0 2px var(--exe-teal);
+    color: var(--exe-teal-hover);
+}
+#siteNav a.highlighted-link.active:hover,
+#siteNav a.highlighted-link.active:focus {
+    color: var(--exe-orange);
+    box-shadow: inset 3px 0 0 var(--exe-orange), inset 0 0 0 2px var(--exe-teal);
+}
+
+/* Dropdown buttons */
+#siteNav a:has(button) {
+    padding-right: 35px;
+}
+#siteNav a button {
+    width: 20px;
+    height: 20px;
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    border: none;
+    /* Cell 6 */
+    background: url(img/icons.png) no-repeat -185px 50%;
+    background-size: auto 30px;
+    transform: rotate(180deg);
+    transition: all 0.5s ease;
+}
+#siteNav a button.open-ul {
+    transform: rotate(0);
+}
+#siteNav a button span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Web content layout */
+.exe-web-site .exe-content {
+    padding: 0 0 20px 0;
+    position: relative;
+    /* False left column when the menu is visible */
+    box-shadow: inset 360px 0 0 0 var(--exe-surface), inset 361px 0 0 0 var(--exe-border-faint);
+}
+.exe-web-site main.page {
+    background: url(img/evolit-lagartija-header.png) no-repeat right 24px top 16px;
+    padding-top: 20px;
+    padding-left: 400px; /* #siteNav width + margin */
+    padding-right: 40px;
+    /* Sticky footer */
+    min-height: calc(100vh - var(--exe-logos-height) - var(--exe-bar-height) - 97px);
+}
+body:has(#teacher-mode-toggler-wrapper) main.page {
+    background-image: none;
+}
+.exe-web-site #siteFooter {
+    background: none;
+    border: none;
+    padding: 0 40px 0 400px; /* 400 = #siteNav width + margin */
+}
+.exe-web-site #siteFooterContent {
+    background: var(--exe-surface);
+    border: 1px solid var(--exe-border);
+    color: var(--exe-text);
+    margin: 0 auto;
+    padding: 20px;
+    border-radius: 4px;
+}
+
+/* Hidden navigation */
+html body.exe-web-site.siteNav-off .exe-content {
+    box-shadow: none !important; /* No false left column */
+}
+body.siteNav-off #siteNav {
+    display: none;
+}
+body.siteNav-off main.page,
+body.siteNav-off #siteFooter {
+    padding-left: 40px;
+}
+
+/* Search bar */
+button#searchBarToggler {
+    display: none;
+}
+.exe-search-on #searchBarToggler {
+    display: inline;
+}
+#exe-client-search {
+    display: none;
+    max-width: 1280px;
+    margin: -10px auto 30px auto;
+    text-align: center;
+}
+#exe-client-search-reset span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+#exe-client-search-text {
+    display: inline;
+    width: min(600px, 80%);
+    min-width: 0;
+}
+#exe-client-search-submit {
+    text-indent: -999em;
+    background: var(--exe-teal-dark) url(img/icons.png) no-repeat -41px -1px; /* Cell 1 */
+    background-size: auto 40px;
+    width: 38px;
+    height: 38px;
+    border: none;
+    border-radius: 4px;
+}
+#exe-client-search-reset.visible {
+    background: url(img/icons.png) no-repeat -280px -1px; /* Cell 7 */
+    background-size: auto 40px;
+    width: 38px;
+    height: 38px;
+    display: inline-block;
+    vertical-align: middle;
+    position: relative;
+    top: -2px;
+    left: -5px;
+    opacity: 0.8;
+    border-radius: 4px;
+}
+#exe-client-search-reset:hover,
+#exe-client-search-reset:focus {
+    opacity: 1;
+}
+#exe-client-search-submit:hover,
+#exe-client-search-submit:focus {
+    background-color: var(--exe-teal-hover);
+}
+#exe-client-search-results-list {
+    text-align: left;
+}
+#exe-client-search-results-list ul,
+#exe-client-search-results-list li {
+    margin: 2em 0;
+    padding: 0;
+    list-style: none;
+}
+#exe-client-search-results-list li {
+    margin: 0 0 1em 0;
+}
+#exe-client-search-results-list p {
+    margin-top: 2em;
+}
+
+/* Top navigation bar */
+#siteNavToggler span,
+#searchBarToggler span,
+#darkModeToggler span,
+.nav-buttons a span,
+.nav-buttons span span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+/* Disabled next / previous buttons */
+.nav-buttons span.nav-button {
+    opacity: 0.7;
+    filter: grayscale(1);
+    cursor: not-allowed;
+}
+#siteNavToggler {
+    position: fixed;
+    top: calc(var(--exe-logos-height) + (var(--exe-bar-height) - 50px) / 2);
+    left: 10px;
+    border: none;
+    display: block;
+    background: url(img/icons.png) no-repeat 0 0; /* Cell 0 */
+    background-size: auto 50px;
+    width: 50px;
+    height: 50px;
+    z-index: 100;
+}
+#searchBarToggler {
+    position: fixed;
+    top: calc(var(--exe-logos-height) + (var(--exe-bar-height) - 50px) / 2);
+    left: 60px;
+    border: none;
+    display: block;
+    background: url(img/icons.png) no-repeat -50px 0; /* Cell 1 */
+    background-size: auto 50px;
+    width: 50px;
+    height: 50px;
+    z-index: 100;
+}
+#darkModeToggler {
+    position: absolute;
+    right: 10px;
+    top: 8px;
+    border: none;
+    display: block;
+    background: url(img/icons.png) no-repeat -200px 0; /* Cell 4 */
+    background-size: auto 50px;
+    width: 50px;
+    height: 50px;
+    z-index: 100;
+    scale: 0.8;
+}
+.package-header #darkModeToggler {
+    filter: invert(1);
+}
+.exe-web-site #darkModeToggler {
+    position: fixed;
+    top: calc(var(--exe-logos-height) + (var(--exe-bar-height) - 50px) / 2);
+    right: 130px; /* Left button (70 + 50) + 10px gap */
+    scale: 0.92; /* Matches the ink of the other bar icons */
+}
+.nav-buttons {
+    position: fixed;
+    top: var(--exe-logos-height);
+    left: 0;
+    height: var(--exe-bar-height);
+    border: none;
+    background: var(--exe-teal-dark) url(img/deco_bar.svg) repeat-x 40px 0;
+    width: 100%;
+    z-index: 99;
+}
+
+/* Institutional logo band. Trademarks: see config.xml */
+#siteLogos {
+    display: none;
+}
+body.logos #siteLogos {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: var(--exe-logos-height);
+    padding: 0 20px 0 0;
+    background: var(--exe-bg);
+    z-index: 101;
+}
+#siteLogos a {
+    display: flex;
+    flex: none;
+    align-items: center;
+}
+#siteLogos img {
+    display: block;
+    width: auto;
+}
+#siteLogos .logo-mefpd img {
+    height: var(--exe-logos-height);
+}
+#siteLogos .logo-intef img {
+    height: 32px;
+}
+#siteLogos .logo-cedec {
+    margin-left: auto;
+}
+#siteLogos .logo-cedec img {
+    height: 28px;
+}
+@media (max-width: 460px) {
+    body.logos {
+        --exe-logos-height: 40px;
+    }
+    body.logos #siteLogos {
+        gap: 8px;
+        padding: 0 10px 0 0;
+    }
+    #siteLogos .logo-intef img {
+        height: 24px;
+    }
+    #siteLogos .logo-cedec img {
+        height: 20px;
+    }
+    /* Page counter: number only */
+    .exe-export .page-counter-label {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+    }
+}
+
+@media (max-width: 359.98px) {
+    body.logos {
+        --exe-logos-height: 36px;
+    }
+}
+
+/* Package title and subtitle in the top bar */
+#topBarTitle {
+    display: none;
+}
+@media (min-width: 1200px) {
+    #topBarTitle {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        position: absolute;
+        top: 0;
+        left: 136px; /* Search toggler ink ends at 96 */
+        right: 480px; /* Page counter, dark mode toggler and nav buttons */
+        height: var(--exe-bar-height);
+        color: #ffffff;
+        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+        overflow: hidden;
+    }
+    body:not(.exe-search-on) #topBarTitle {
+        left: 87px; /* Menu toggler ink ends at 47 */
+    }
+    #exe-index .exe-web-site .package-header {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+    }
+    #topBarTitle p {
+        margin: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+    #topBarTitle .top-bar-title {
+        font-size: 1.5em;
+        font-weight: 700;
+        line-height: 1.25;
+    }
+    #topBarTitle .top-bar-title a,
+    #topBarTitle .top-bar-title a:hover,
+    #topBarTitle .top-bar-title a:focus {
+        color: inherit;
+        background: none;
+        box-shadow: none;
+    }
+    #topBarTitle .top-bar-title a {
+        text-decoration: none;
+    }
+    #topBarTitle .top-bar-title a:hover {
+        text-decoration: underline;
+    }
+    #topBarTitle .top-bar-subtitle {
+        font-size: 1.05em;
+        line-height: 1.3;
+        opacity: 0.85;
+    }
+}
+
+/* Next / previous buttons */
+.nav-buttons .nav-button-left {
+    position: absolute;
+    top: calc((var(--exe-bar-height) - 50px) / 2);
+    right: 70px; /* Right button (10 + 50) + 10px gap */
+    display: block;
+    background: url(img/icons.png) no-repeat -100px 0; /* Cell 2 */
+    background-size: auto 50px;
+    width: 50px;
+    height: 50px;
+}
+.nav-buttons .nav-button-right {
+    position: absolute;
+    top: calc((var(--exe-bar-height) - 50px) / 2);
+    right: 10px;
+    display: block;
+    background: url(img/icons.png) no-repeat -150px 0; /* Cell 3 */
+    background-size: auto 50px;
+    width: 50px;
+    height: 50px;
+}
+
+/* Page counter, website only */
+.exe-web-site .page-counter {
+    position: fixed;
+    top: var(--exe-logos-height);
+    right: 190px; /* Toggler (130 + 50) + 10px gap */
+    z-index: 100;
+    color: #ffffff;
+    margin: 0;
+    line-height: var(--exe-bar-height); /* Centered in the bar */
+}
+body.exe-web-site {
+    padding-top: calc(var(--exe-logos-height) + var(--exe-bar-height));
+}
+
+/* Bigger next / previous buttons */
+@media (min-width: 768px) {
+    .nav-buttons a span,
+    .nav-buttons span span {
+        position: relative;
+        width: auto;
+        height: auto;
+        margin: 0;
+        overflow: visible;
+        clip: auto;
+        white-space: normal;
+    }
+    .nav-buttons .nav-button-left,
+    .nav-buttons .nav-button-right {
+        width: auto;
+        height: 44px;
+        top: calc((var(--exe-bar-height) - 44px) / 2);
+        right: 20px;
+        min-width: 130px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: none;
+        box-shadow: inset 0 0 2px #ffffff;
+        color: #ffffff !important;
+        padding: 0 14px; /* Distance from the arrow to the outer edge */
+        border-radius: 6px;
+        font-size: 0.9em;
+        transition: background 0.5s ease;
+    }
+    /* Offsets include the glyph crop */
+    .nav-buttons .nav-button-left:before,
+    .nav-buttons .nav-button-right:after {
+        content: "";
+        display: block;
+        flex: none;
+        width: 18px;
+        height: 18px;
+        background: url(img/icons.png) no-repeat;
+        background-size: auto 40px;
+    }
+    .nav-buttons .nav-button-left:before {
+        background-position: -91px -10px; /* Cell 2 */
+    }
+    .nav-buttons .nav-button-right:after {
+        background-position: -131px -10px; /* Cell 3 */
+    }
+    .nav-buttons a:hover,
+    .nav-buttons a:focus {
+        text-decoration: none;
+        background: var(--exe-teal-hover);
+        color: #ffffff;
+    }
+    .nav-buttons .nav-button-left {
+        right: 164px; /* Right button (20 + 130) + 14px gap */
+    }
+    .exe-web-site #darkModeToggler {
+        right: 308px; /* Left button (164 + 130) + 14px gap */
+    }
+    .exe-web-site .page-counter {
+        right: 372px; /* Toggler (308 + 50) + 14px gap */
+    }
+}
+
+/* Scrollbar */
+/* WebKit (Chrome, Edge, Safari) */
+*::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+/* Firefox */
+* {
+    scrollbar-width: thin; /* Closest to 8px */
+}
+
+/* Mobile */
+@media (max-width: 675.98px) {
+    #sidebar-nav.fixed {
+        position: relative;
+    }
+    #siteNav {
+        width: 100%;
+        float: none;
+        padding-bottom: 10px;
+    }
+    body.exe-web-site main.page,
+    body.exe-web-site #siteFooter {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+    body.exe-web-site main.page {
+        background-image: none;
+    }
+    .exe-web-site .exe-content {
+        box-shadow: none !important; /* No false left column */
+    }
+}
+
+/* Print */
+@media print {
+    html body.exe-export {
+        background: #ffffff;
+    }
+    .exe-export .exe-content {
+        background: #ffffff;
+        box-shadow: none;
+        color: #000000;
+        padding: 0;
+    }
+    @page {
+        margin: 1.5cm;
+    }
+    .exe-export .box-head .box-toggle {
+        display: none;
+    }
+    .exe-content
+        :is(
+            .exe-block-info,
+            .exe-block-success,
+            .exe-block-warning,
+            .exe-block-alert,
+            .exe-block-danger,
+            .exe-block-download
+        ) {
+        background: none;
+        box-shadow: none;
+        border-left: 3px solid #000000;
+        border-radius: 0;
+        padding: 0.5em 0 0.5em 1em;
+    }
+    .exe-content .exe-text-activity > dl > div.inline {
+        background: none;
+        border: 0;
+        box-shadow: none;
+        border-left: 3px solid #000000;
+        border-radius: 0;
+        padding: 0 0 0 0.6em;
+    }
+    .exe-content .box {
+        box-shadow: none;
+    }
+    /* Controls */
+    .exe-export button.toggler,
+    .exe-export #siteNavToggler,
+    .exe-export #searchBarToggler,
+    .exe-export #darkModeToggler,
+    .exe-export #teacher-mode-toggler-wrapper,
+    .exe-content .iDevice_buttons,
+    .exe-content .fx-timeline-toggler,
+    .exe-content .fx-carousel-pagination,
+    .exe-web-site #siteNav,
+    .exe-web-site .nav-buttons {
+        display: none;
+    }
+    body.logos #siteLogos {
+        position: static;
+    }
+    body.exe-web-site {
+        padding-top: 0;
+    }
+    .exe-web-site main.page {
+        min-height: 0;
+    }
+    .exe-export #siteFooter,
+    .exe-export #siteFooterContent,
+    .exe-export main.page,
+    .exe-export .package-header,
+    .exe-export .page-header {
+        padding-left: 0;
+        padding-right: 0;
+    }
+    .exe-export #siteFooter,
+    .exe-export #siteFooterContent {
+        background: none;
+        border: 0;
+        border-radius: 0;
+    }
+    .exe-export #packageLicense.cc {
+        padding: 0;
+        background: none;
+    }
+    .exe-export .page-counter {
+        position: static;
+        text-align: right;
+        color: #000000;
+        line-height: normal;
+    }
+}
+
+/* eXe dark mode */
+@media screen {
+    html.exe-dark-mode {
+        filter: invert(98%) hue-rotate(180deg);
+    }
+    html.exe-dark-mode .body,
+    html.exe-dark-mode .exe-content {
+        background: #f9f9f9 !important;
+        color: #2f2f2f;
+    }
+    html.exe-dark-mode .exe-web-site .exe-content {
+        box-shadow: inset 360px 0 0 0 #f9f9f9, inset 361px 0 0 0 var(--exe-border-soft) !important;
+    }
+    /* No filter */
+    html.exe-dark-mode :is(img, video, iframe):not(#siteBreadcrumbsHome img),
+    html.exe-dark-mode #skipNav {
+        filter: invert(100%) hue-rotate(180deg);
+    }
+    html.exe-dark-mode #siteNav,
+    html.exe-dark-mode #packageLicense.cc,
+    html.exe-dark-mode .exe-web-site .nav-buttons,
+    html.exe-dark-mode .exe-web-site .toggler,
+    html.exe-dark-mode .exe-web-site .page-counter {
+        filter: invert(100%) hue-rotate(180deg);
+    }
+    html.exe-dark-mode #siteLogos {
+        background: #050505;
+    }
+    html.exe-dark-mode #siteLogos a.logo-mefpd picture img {
+        filter: invert(100%) hue-rotate(180deg) brightness(1.1) contrast(1.1) !important;
+    }
+    /* Licenses */
+    html.exe-dark-mode #packageLicense.cc a {
+        color: #99c2ef;
+    }
+    html.exe-dark-mode #packageLicense.cc a:hover,
+    html.exe-dark-mode #packageLicense.cc a:focus {
+        color: #3fa5fb;
+    }
+    html.exe-dark-mode .exe-download-package-instructions a.cc span {
+        filter: invert(100%) hue-rotate(180deg);
+    }
+    /* Top bar */
+    html.exe-dark-mode .nav-buttons,
+    html.exe-dark-mode .exe-web-site .page-counter {
+        background-color: #131313;
+        background-image: none;
+    }
+    html.exe-dark-mode #darkModeToggler {
+        background-position: -250px 0; /* Cell 5 */
+    }
+    /* Breadcrumbs */
+    html.exe-dark-mode #siteBreadcrumbs {
+        filter: grayscale(1);
+    }
+    html.exe-dark-mode .exe-content .page-header {
+        color: #131313;
+    }
+    /* Navigation */
+    html.exe-dark-mode #siteNav {
+        background: none;
+    }
+    html.exe-dark-mode #siteNav a {
+        color: #c4c4c4;
+        background: #121212;
+    }
+    html.exe-dark-mode #siteNav a.active {
+        background: #272727;
+        color: #f0935f;
+        box-shadow: inset 3px 0 0 #f0935f;
+    }
+    html.exe-dark-mode #siteNav a:hover,
+    html.exe-dark-mode #siteNav a:focus {
+        background: #272727;
+        color: #ffffff;
+        box-shadow: inset 0 0 1px #d2d2d5;
+    }
+    html.exe-dark-mode #siteNav a.active:hover,
+    html.exe-dark-mode #siteNav a.active:focus {
+        color: #f0935f;
+        box-shadow: inset 3px 0 0 #f0935f;
+    }
+    html.exe-dark-mode #siteNav li.current-page-parent > a,
+    html.exe-dark-mode #siteNav li.current-page-parent > a:hover,
+    html.exe-dark-mode #siteNav li.current-page-parent > a:focus {
+        box-shadow: inset 2px 0 0 #f0935f;
+    }
+    html.exe-dark-mode #siteNav a button {
+        filter: invert(1) grayscale(1);
+    }
+    /* Special links */
+    html.exe-dark-mode #siteNav a.highlighted-link {
+        background: #0e3536;
+        color: #52b9bb;
+        box-shadow: inset 0 0 0 1px #1e5657;
+    }
+    html.exe-dark-mode #siteNav a.highlighted-link.active {
+        color: #f0935f;
+        box-shadow: inset 3px 0 0 #f0935f, inset 0 0 0 1px #1e5657;
+    }
+    html.exe-dark-mode #siteNav a.highlighted-link:before {
+        filter: brightness(2.3);
+    }
+    html.exe-dark-mode #siteNav a.highlighted-link:hover,
+    html.exe-dark-mode #siteNav a.highlighted-link:focus {
+        background: #0e3536;
+        box-shadow: inset 0 0 0 2px #52b9bb;
+        color: #8fd6d7;
+    }
+    html.exe-dark-mode #siteNav a.highlighted-link.active:hover,
+    html.exe-dark-mode #siteNav a.highlighted-link.active:focus {
+        color: #f0935f;
+        box-shadow: inset 3px 0 0 #f0935f, inset 0 0 0 2px #52b9bb;
+    }
+    /* iDevices */
+    html.exe-dark-mode .exe-content .box {
+        box-shadow: none;
+    }
+    html.exe-dark-mode .exe-content .fx-pagination li:not(.fx-current) a {
+        box-shadow: inset 0 0 0 1px #7fb0b0;
+    }
+    html.exe-dark-mode .exe-content .fx-pagination li.fx-disabled a {
+        box-shadow: inset 0 0 0 1px #c8c8c8;
+    }
+    /* Decorative separators */
+    html.exe-dark-mode .exe-content .fx-accordion-content,
+    html.exe-dark-mode .exe-content .exe-tabs .fx-tabs,
+    html.exe-dark-mode .exe-content .exe-dl dd {
+        border-color: #c8c8c8;
+    }
+    html.exe-dark-mode .exe-content .fx-accordion-title {
+        border-color: #c8c8c8 !important; /* JS writes border-color inline */
+    }
+    /* Made with eXe and presentation mode control */
+    html.exe-dark-mode #made-with-eXe a,
+    html.exe-dark-mode #exe-presentation-toggler {
+        filter: invert(100%) hue-rotate(180deg);
+        opacity: 1;
+    }
+    /* Accessibility toolbar */
+    html.exe-dark-mode #eXeAtoolsBtnSet,
+    html.exe-dark-mode #eXeAtoolsSet {
+        filter: invert(94%) hue-rotate(180deg);
+        box-shadow: #ffffff 0px 0 2px;
+    }
+}
+/* Bigger next / previous buttons */
+@media (min-width: 768px) {
+    html.exe-dark-mode .nav-buttons a:hover,
+    html.exe-dark-mode .nav-buttons a:focus {
+        background: #272727;
+        box-shadow: inset 0 0 1px #d2d2d5;
+    }
+}
+
+/* In eXeLearning */
+#workarea .box-head .box-title,
+#node-content-container .box-head .box-title {
+    color: var(--exe-teal);
+    font-weight: 700;
+}
+#workarea .box-head,
+#node-content-container .box-head {
+    border: 0 !important; /* The head is delimited by its background */
+    margin-bottom: 0;
+}
+
+
+/* ==========================================================
+   EVOLIT visual layer — based on the functional Kids theme
+   The original navigation, responsive layout, iDevices and
+   interaction selectors are intentionally retained.
+   ========================================================== */
+:root {
+    --exe-bar-height: 84px;
+    --exe-logos-height: 0px;
+    --exe-font: "Andika", Arial, Verdana, Helvetica, sans-serif;
+    --exe-teal-dark: #064f52;
+    --exe-teal: #087f80;
+    --exe-teal-hover: #056568;
+    --exe-teal-deep: #064f52;
+    --exe-orange: #087f80;
+    --exe-orange-hover: #056568;
+    --exe-orange-deep: #075b5d;
+    --exe-orange-light: #49bdb3;
+    --exe-orange-vivid: #087f80;
+    --exe-orange-surface: #d9f1ee;
+    --exe-ink: #123d40;
+    --exe-text: #29494b;
+    --exe-text-soft: #597577;
+    --exe-text-muted: #607678;
+    --exe-text-faint: #9ab5b3;
+    --exe-bg: #f3fbfa;
+    --exe-surface: #e5f4f2;
+    --exe-surface-hover: #d3ebe8;
+    --exe-surface-accent: #d8efeb;
+    --exe-surface-accent-hover: #c7e7e2;
+    --exe-border: #c8e1de;
+    --exe-border-soft: #dceae8;
+    --exe-border-accent: #b5ded8;
+    --exe-border-accent-strong: #8ccdc5;
+    --exe-border-faint: #d4e7e4;
+    --exe-block-info: #087f80;
+    --exe-block-info-surface: #def3f1;
+    --exe-block-success: #276d60;
+    --exe-block-success-surface: #e0f3ed;
+    --exe-block-warning: #80651d;
+    --exe-block-warning-surface: #f5f0d9;
+    --exe-block-alert: #087f80;
+    --exe-block-alert-surface: #e3f4f1;
+    --exe-block-danger: #8c3e48;
+    --exe-block-danger-surface: #f4e8e9;
+}
+
+/* EVOLIT brand header and navigation */
+.nav-buttons {
+    background: #064f52;
+    background-image: none;
+    box-shadow: 0 3px 14px rgba(4, 48, 50, .16);
+}
+#siteNav {
+    background-color: #073f43;
+    color: #f3fbfa;
+}
+@media (min-width: 676px) {
+    #siteNav {
+        background-color: #073f43;
+        background-image: url(img/deco_nav.svg);
+        background-repeat: no-repeat;
+        background-position: left 20px bottom 24px;
+    }
+}
+#siteNav a {
+    color: #e9f7f5;
+    border-radius: 8px;
+    transition: background .2s ease, color .2s ease;
+}
+#siteNav a.active {
+    color: #064f52;
+    background: #c9ebe6;
+    box-shadow: inset 4px 0 0 #58c5ba;
+    border-radius: 0 8px 8px 0;
+}
+#siteNav a:hover,
+#siteNav a:focus {
+    color: #ffffff;
+    background: #105b5e;
+    box-shadow: inset 0 0 0 1px rgba(180, 230, 224, .22);
+}
+#siteNav a.active:hover,
+#siteNav a.active:focus {
+    color: #064f52;
+    background: #d8f2ee;
+    box-shadow: inset 4px 0 0 #58c5ba;
+}
+#siteNav li.current-page-parent > a,
+#siteNav li.current-page-parent > a:hover,
+#siteNav li.current-page-parent > a:focus {
+    box-shadow: inset 3px 0 0 #58c5ba;
+}
+#siteNav a.highlighted-link {
+    color: #e8fbf8;
+    background: #105b5e;
+    box-shadow: inset 0 0 0 1px rgba(180, 230, 224, .3);
+}
+#siteNav a.highlighted-link:hover,
+#siteNav a.highlighted-link:focus {
+    color: #ffffff;
+    background: #176b6d;
+    box-shadow: inset 0 0 0 2px #58c5ba;
+}
+#siteNav a.highlighted-link.active {
+    color: #064f52;
+    background: #c9ebe6;
+}
+#siteNav a button {
+    filter: brightness(0) invert(1);
+}
+#siteNav a.active button {
+    filter: none;
+}
+#topBarTitle {
+    color: #ffffff;
+}
+#topBarTitle .top-bar-title {
+    letter-spacing: .01em;
+}
+#siteNavToggler,
+#searchBarToggler,
+#darkModeToggler,
+.nav-buttons .nav-button-left,
+.nav-buttons .nav-button-right {
+    filter: brightness(0) invert(1);
+}
+.nav-buttons .nav-button-left,
+.nav-buttons .nav-button-right {
+    border-radius: 10px;
+    border-color: rgba(255,255,255,.45);
+}
+.nav-buttons .nav-button-left:hover,
+.nav-buttons .nav-button-right:hover {
+    background: rgba(255,255,255,.12);
+}
+
+/* Page and content surfaces */
+body.exe-export,
+.exe-content {
+    background: #f3fbfa;
+}
+.exe-web-site main.page {
+    background-image: url(img/evolit-lagartija-header.png);
+}
+.exe-content .page-header {
+    border-radius: 0;
+}
+.exe-content .page-title {
+    color: #064f52;
+    letter-spacing: -.015em;
+}
+.exe-content .page-title:not(:empty):after {
+    background: #49bdb3;
+    width: 112px;
+    height: 5px;
+    border-radius: 4px;
+}
+.exe-content h1,
+.exe-content h2,
+.exe-content h3,
+.exe-content h4,
+.exe-content h5,
+.exe-content h6 {
+    color: #123d40;
+}
+.exe-content h1,
+.exe-content h2 {
+    color: #087f80;
+}
+.exe-content h3 {
+    color: #075b5d;
+}
+.exe-content .box {
+    border-color: #b5ded8;
+    border-radius: 18px;
+    box-shadow: 0 8px 24px rgba(7, 79, 82, .07);
+    overflow: hidden;
+}
+.exe-content .box-head {
+    background: #d8efeb;
+    border-radius: 0;
+}
+.exe-content .box-head.no-icon {
+    padding-left: 22px;
+}
+.exe-export .box-head .box-title {
+    color: #087f80;
+}
+.exe-content .box-content {
+    background: #ffffff;
+    border-top-color: #b5ded8;
+}
+.exe-content input.feedbackbutton,
+.exe-content .iDevice_buttons input[type="button"],
+.exe-content .iDevice_buttons input[type="submit"],
+.exe-content .iDevice_buttons button,
+.exe-content .btn-primary {
+    border-radius: 9px;
+}
+#siteFooter {
+    background: #e5f4f2;
+    border-top: 1px solid #c8e1de;
+}
+.exe-web-site #siteFooterContent {
+    background: #e5f4f2;
+    border-color: #c8e1de;
+    border-radius: 14px;
+}
+
+/* Mobile navigation keeps the original Kids behavior and dimensions. */
+@media (max-width: 675.98px) {
+    #siteNav {
+        background: #073f43;
+    }
+    #siteNav a { color: #e9f7f5; }
+    #siteNav a.active { color: #064f52; }
+}
+
+/* Dark-mode contrast, retaining the original toggle and state handling. */
+html.exe-dark-mode #siteNav a { color: #e9f7f5; background: #073f43; }
+html.exe-dark-mode #siteNav a.active { color: #064f52; background: #c9ebe6; }
+html.exe-dark-mode .nav-buttons { background-color: #064f52; }
+html.exe-dark-mode .exe-content .box-head { background: #d8efeb; }
+html.exe-dark-mode .exe-content .box-content { background: #ffffff; }
+
+
+/* ==========================================================
+   EVOLIT 1.4 — sidebar-only identity treatment
+   All rules in this section are limited to #siteNav.
+   The Kids navigation structure and JavaScript are untouched.
+   ========================================================== */
+
+/* Textured logo background, with the central radial emblem removed.
+   The separate tree symbol is placed at the bottom as a quiet signature. */
+#siteNav {
+    background-color: #075b5d;
+    background-image:
+        url(img/evolit-tree-white.png),
+        linear-gradient(rgba(4, 64, 67, .22), rgba(4, 64, 67, .22)),
+        url(img/evolit-sidebar-texture.jpg);
+    background-repeat: no-repeat, no-repeat, repeat;
+    background-position: center bottom 26px, center, center top;
+    background-size: 92px auto, cover, 540px 540px;
+    color: #f7fffe;
+}
+
+/* Keep navigation text above the decorative background and leave
+   a clear reserved area at the bottom for the tree mark. */
+#siteNav > ul {
+    position: relative;
+    z-index: 1;
+}
+@media (min-width: 676px) {
+    #siteNav {
+        padding-bottom: 150px;
+        background-attachment: local, local, local;
+    }
+}
+@media (max-width: 675.98px) {
+    #siteNav {
+        padding-bottom: 116px;
+        background-size: 76px auto, cover, 460px 460px;
+        background-position: center bottom 16px, center, center top;
+        background-attachment: local, local, local;
+    }
+}
+
+/* White navigation links with a consistent hierarchy. */
+#siteNav a {
+    color: #f7fffe;
+    border-radius: 10px;
+    transition: background-color .18s ease, color .18s ease, box-shadow .18s ease;
+}
+#siteNav li > a {
+    font-weight: 600;
+}
+#siteNav ul ul a {
+    color: rgba(247, 255, 254, .88);
+    font-weight: 400;
+}
+#siteNav a:hover,
+#siteNav a:focus {
+    color: #ffffff;
+    background: rgba(118, 218, 207, .18);
+    box-shadow: inset 0 0 0 1px rgba(191, 245, 238, .24);
+}
+
+/* Active page: pale aqua surface, rounded corners and deep teal type. */
+#siteNav a.active,
+#siteNav a.active:hover,
+#siteNav a.active:focus {
+    color: #064f52;
+    background: #c9ebe6;
+    border-radius: 10px;
+    box-shadow: inset 4px 0 0 #49bdb3;
+}
+
+/* Parent/section links remain legible without competing with the active page. */
+#siteNav li.current-page-parent > a {
+    color: #ffffff;
+    background: rgba(73, 189, 179, .13);
+    box-shadow: inset 3px 0 0 rgba(139, 212, 202, .8);
+    border-radius: 8px;
+}
+#siteNav li.current-page-parent > a.active {
+    color: #064f52;
+    background: #c9ebe6;
+    box-shadow: inset 4px 0 0 #49bdb3;
+}
+#siteNav a.highlighted-link {
+    color: #ffffff;
+    background: rgba(73, 189, 179, .2);
+    border-radius: 8px;
+}
+#siteNav a.highlighted-link.active {
+    color: #064f52;
+    background: #c9ebe6;
+}
+#siteNav a button {
+    filter: brightness(0) invert(1);
+}
+#siteNav a.active button {
+    filter: none;
+}
+
+/* Preserve readable contrast when the existing Kids dark-mode toggle is used. */
+html.exe-dark-mode #siteNav {
+    background-color: #043f42;
+}
+html.exe-dark-mode #siteNav a {
+    color: #f7fffe;
+}
+html.exe-dark-mode #siteNav a.active,
+html.exe-dark-mode #siteNav a.active:hover,
+html.exe-dark-mode #siteNav a.active:focus {
+    color: #064f52;
+    background: #c9ebe6;
+}
+
+
+/* ==========================================================
+   EVOLIT 1.5 — integración de los SVG originales del proyecto
+   Exclusivamente afecta a la columna de índice #siteNav.
+   ========================================================== */
+#siteNav {
+    background-color: #064f52;
+    padding-bottom: 0;
+    background-image:
+        url("img/evolit-tree.svg"),
+        url("img/evolit-books-texture.svg");
+    background-repeat:
+        no-repeat,
+        repeat;
+    background-position:
+        center bottom 18px,
+        center top;
+    background-size:
+        154px 154px,
+        570px auto;
+    background-attachment: local, local;
+    color: #f7fffe;
+}
+
+/* La ilustración es una capa de fondo, no un elemento de maquetación:
+   no añade altura ni desplaza los títulos o enlaces del índice. */
+#siteNav > ul {
+    position: relative;
+    z-index: 1;
+}
+
+@media (max-width: 675.98px) {
+    #siteNav {
+        padding-bottom: 0;
+        background-size: 118px 118px, 480px auto;
+        background-position: center bottom 12px, center top;
+    }
+}
+
+/* Asegurar contraste y mantener el tratamiento activo del índice
+   con el modo oscuro nativo de Kids. */
+html.exe-dark-mode #siteNav {
+    background-color: #043f42;
+}
+html.exe-dark-mode #siteNav a {
+    color: #f7fffe;
+}
+html.exe-dark-mode #siteNav a.active,
+html.exe-dark-mode #siteNav a.active:hover,
+html.exe-dark-mode #siteNav a.active:focus {
+    color: #064f52;
+    background: #c9ebe6;
+}
+
+
+/* EVOLIT 1.6 corrections from the eXeLearning 4.0.6 preview:
+   - make the original book SVG texture clearly perceptible but subtle;
+   - render the central tree mark in the same turquoise as its branches;
+   - keep the package title visible in the top navigation bar. */
+#siteNav {
+    background-size: 176px 176px, 570px auto;
+    background-position: center bottom 18px, center top;
+}
+@media (max-width: 675.98px) {
+    #siteNav {
+        background-size: 128px 128px, 480px auto;
+        background-position: center bottom 12px, center top;
+    }
+}
+@media (min-width: 676px) {
+    #topBarTitle {
+        display: flex !important;
+        flex-direction: column;
+        justify-content: center;
+        position: absolute;
+        top: 0;
+        left: 87px;
+        right: 470px;
+        height: var(--exe-bar-height, 84px);
+        color: #ffffff;
+        text-shadow: 0 1px 2px rgba(0, 0, 0, .22);
+        overflow: hidden;
+        z-index: 2;
+        pointer-events: none;
+    }
+    #topBarTitle p {
+        margin: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+    #topBarTitle .top-bar-title {
+        font-size: 1.15em;
+        font-weight: 700;
+        line-height: 1.25;
+    }
+}
+@media (max-width: 675.98px) {
+    #topBarTitle { display: none !important; }
+}
+
+
+/* EVOLIT 1.7 — visual refinement requested:
+   medium-high book texture and a brighter deep-turquoise top bar.
+   Sidebar and main content styling remain unchanged. */
+.nav-buttons {
+    background-color: #087f80;
+    background-image: none;
+}
+#topBarTitle {
+    color: #ffffff;
+}
+.nav-buttons #siteNavToggler,
+.nav-buttons #searchBarToggler,
+.nav-buttons #darkModeToggler,
+.nav-buttons .nav-button-left,
+.nav-buttons .nav-button-right {
+    filter: brightness(0) invert(1);
+}
+.nav-buttons .nav-button-left,
+.nav-buttons .nav-button-right {
+    border-color: rgba(255, 255, 255, .42);
+}
+.nav-buttons .nav-button-left:hover,
+.nav-buttons .nav-button-right:hover {
+    background: rgba(255, 255, 255, .12);
+}
+
+
+/* EVOLIT 1.8 — replace the upper-right branching decoration with
+   the project lizard illustration. The sidebar tree remains unchanged. */
+.exe-web-site main.page {
+    background-image: url(img/evolit-lagartija-header.png);
+    background-repeat: no-repeat;
+    background-position: right 24px top 16px;
+    background-size: 470px auto;
+}
+@media (max-width: 675.98px) {
+    body.exe-web-site main.page {
+        background-image: none;
+    }
+}
+
+
+/* EVOLIT 1.9 — final visual adjustments requested:
+   smaller, softened lizard; stronger book texture; accent-colored title bar. */
+.exe-web-site main.page {
+    background-image: url(img/evolit-lagartija-header.png);
+    background-repeat: no-repeat;
+    background-position: right 24px top 16px;
+    background-size: 188px auto; /* 40% of the previous 470px size */
+}
+@media (max-width: 675.98px) {
+    body.exe-web-site main.page {
+        background-image: none;
+    }
+}
+.nav-buttons {
+    background: var(--exe-teal, #087f80) !important;
+    background-image: none !important;
+}
+#topBarTitle,
+#topBarTitle .top-bar-title,
+#topBarTitle .top-bar-title a,
+#topBarTitle .top-bar-title a:hover,
+#topBarTitle .top-bar-title a:focus {
+    color: #ffffff !important;
+}
+
+
+/* ==========================================================
+   EVOLIT 1.11 — dandelion + project emblem + rounded top bar
+   ========================================================== */
+
+/* Left contents column: keep the books texture at maximum visibility
+   and place the dandelion in the lower area, shifted slightly right. */
+#siteNav {
+    background-image:
+        url("img/evolit-diente-leon.png"),
+        url("img/evolit-books-texture.svg");
+    background-repeat: no-repeat, repeat;
+    background-position:
+        calc(50% + 34px) bottom 18px,
+        center top;
+    background-size:
+        142px auto,
+        570px auto;
+}
+@media (max-width: 675.98px) {
+    #siteNav {
+        background-position:
+            calc(50% + 22px) bottom 14px,
+            center top;
+        background-size:
+            112px auto,
+            480px auto;
+    }
+}
+
+/* Inset rounded bar inspired by the supplied reference image.
+   Preserve the existing accent color, title and navigation controls. */
+.nav-buttons {
+    top: 12px !important;
+    left: 12px !important;
+    width: calc(100% - 24px) !important;
+    border-radius: 18px !important;
+    overflow: visible;
+    background: #087f80 !important;
+    background-image: none !important;
+    box-shadow: 0 4px 16px rgba(4, 48, 50, .18);
+}
+@media (max-width: 675.98px) {
+    .nav-buttons {
+        top: 7px !important;
+        left: 7px !important;
+        width: calc(100% - 14px) !important;
+        border-radius: 14px !important;
+    }
+}
+
+
+/* EVOLIT 1.12 — requested top-bar refinement:
+   remove the logo mark and use a light turquoise bar. */
+.nav-buttons {
+    background: #70d8cf !important;
+    background-color: #70d8cf !important;
+    background-image: none !important;
+}
+#topBarTitle,
+#topBarTitle .top-bar-title,
+#topBarTitle .top-bar-title a,
+#topBarTitle .top-bar-title a:hover,
+#topBarTitle .top-bar-title a:focus {
+    color: #064f52 !important;
+    text-shadow: none !important;
+}
+.nav-buttons #siteNavToggler,
+.nav-buttons #searchBarToggler,
+.nav-buttons #darkModeToggler,
+.nav-buttons .nav-button-left,
+.nav-buttons .nav-button-right {
+    filter: none !important;
+    color: #064f52 !important;
+}
+.nav-buttons .nav-button-left,
+.nav-buttons .nav-button-right {
+    color: #064f52 !important;
+    border-color: rgba(6, 79, 82, .38) !important;
+    background-color: rgba(255, 255, 255, .18);
+}
+.nav-buttons .nav-button-left:hover,
+.nav-buttons .nav-button-right:hover {
+    background-color: rgba(255, 255, 255, .32);
+}
+
+/* ==========================================================
+   EVOLIT 1.16 — layout repair based on the actual eXeLearning 4.0.6 DOM
+   The project HTML contains .exe-content > #siteNav + main.page.
+   There is no #sidebar-nav wrapper. Keep Kids' native fixed #siteNav flow.
+   ========================================================== */
+
+:root {
+    --exe-bar-height: 82px;
+    --exe-logos-height: 0px;
+}
+
+/* The rounded bar is inset, but stays below the menu and theme controls
+   in the stacking order. This keeps the external togglers visible. */
+body.exe-web-site {
+    padding-top: calc(var(--exe-logos-height) + var(--exe-bar-height) + 4px) !important;
+}
+
+body.exe-web-site .nav-buttons {
+    position: fixed !important;
+    top: calc(var(--exe-logos-height) + 4px) !important;
+    left: 4px !important;
+    right: 4px !important;
+    width: auto !important;
+    height: var(--exe-bar-height) !important;
+    box-sizing: border-box !important;
+    border: 0 !important;
+    border-radius: 18px !important;
+    background: #70d8cf !important;
+    background-image: none !important;
+    box-shadow: 0 4px 16px rgba(4, 48, 50, .14);
+    z-index: 99 !important;
+    overflow: visible !important;
+}
+
+/* Title is a child of .nav-buttons, so its coordinates are relative
+   to the actual bar. Keep it vertically centered with the controls. */
+@media (min-width: 1200px) {
+    body.exe-web-site #topBarTitle {
+        top: 0 !important;
+        left: 87px !important;
+        right: 450px !important;
+        height: var(--exe-bar-height) !important;
+        display: flex !important;
+        flex-direction: column;
+        justify-content: center !important;
+        align-items: flex-start;
+        color: #064f52 !important;
+        text-shadow: none !important;
+        z-index: 101 !important;
+        box-sizing: border-box;
+    }
+}
+
+/* Menu and dark-mode toggles are siblings of #siteNav, not children
+   of .nav-buttons. They must sit above the bar's background. */
+body.exe-web-site #siteNavToggler,
+body.exe-web-site #searchBarToggler,
+body.exe-web-site #darkModeToggler {
+    top: calc(var(--exe-logos-height) + 20px) !important;
+    z-index: 102 !important;
+}
+body.exe-web-site #siteNavToggler {
+    left: 10px !important;
+}
+body.exe-web-site #darkModeToggler {
+    right: 130px !important;
+}
+
+/* Previous/next controls are inside .nav-buttons and use its 82px
+   coordinate system. */
+body.exe-web-site .nav-buttons .nav-button-left,
+body.exe-web-site .nav-buttons .nav-button-right {
+    top: 19px !important;
+    z-index: 101 !important;
+}
+
+/* Real DOM repair: #siteNav itself is the fixed sidebar.
+   Do not add a fictitious #sidebar-nav wrapper or a 94px margin.
+   Its natural static position follows the body's reserved header space. */
+@media (min-width: 676px) {
+    body.exe-web-site #siteNav {
+        position: fixed !important;
+        top: auto !important;
+        left: 0 !important;
+        float: left !important;
+        width: 300px !important;
+        min-height: calc(100vh - var(--exe-logos-height) - var(--exe-bar-height) - 4px) !important;
+        max-height: calc(100vh - var(--exe-logos-height) - var(--exe-bar-height) - 4px) !important;
+        margin: 0 !important;
+        padding-bottom: 164px !important;
+        box-sizing: border-box !important;
+        border-radius: 0 0 12px 0 !important;
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+        background-color: #064f52 !important;
+        background-image:
+            url("img/evolit-diente-leon.png"),
+            url("img/evolit-books-texture.svg") !important;
+        background-repeat: no-repeat, repeat !important;
+        background-position:
+            calc(50% + 34px) bottom 18px,
+            center top !important;
+        background-size:
+            142px auto,
+            570px auto !important;
+        background-attachment: local, local !important;
+    }
+
+    /* The left color rail follows the actual 300px menu width.
+       Keep a 20px breathing space before the main content. */
+    body.exe-web-site .exe-content {
+        box-shadow:
+            inset 300px 0 0 0 #064f52,
+            inset 301px 0 0 0 rgba(255,255,255,.12) !important;
+    }
+    body.exe-web-site main.page {
+        padding-left: 320px !important;
+        padding-right: 40px !important;
+    }
+    body.exe-web-site #siteFooter {
+        padding-left: 340px !important;
+        padding-right: 40px !important;
+    }
+
+    /* Preserve Kids' native menu-collapse behavior. */
+    body.exe-web-site.siteNav-off #siteNav {
+        display: none !important;
+    }
+    body.exe-web-site.siteNav-off .exe-content {
+        box-shadow: none !important;
+    }
+    body.exe-web-site.siteNav-off main.page,
+    body.exe-web-site.siteNav-off #siteFooter {
+        padding-left: 40px !important;
+    }
+}
+
+/* Mobile: leave Kids' stacked navigation behavior intact. */
+@media (max-width: 675.98px) {
+    body.exe-web-site {
+        padding-top: calc(var(--exe-logos-height) + var(--exe-bar-height) + 4px) !important;
+    }
+    body.exe-web-site .nav-buttons {
+        top: calc(var(--exe-logos-height) + 4px) !important;
+        left: 4px !important;
+        right: 4px !important;
+        width: auto !important;
+        border-radius: 14px !important;
+    }
+    body.exe-web-site #siteNavToggler,
+    body.exe-web-site #searchBarToggler,
+    body.exe-web-site #darkModeToggler {
+        z-index: 102 !important;
+    }
+    body.exe-web-site #siteNav {
+        position: relative !important;
+        top: auto !important;
+        left: auto !important;
+        width: 100% !important;
+        min-height: 0 !important;
+        max-height: none !important;
+        margin: 0 !important;
+        float: none !important;
+        border-radius: 0 0 12px 12px !important;
+    }
+    body.exe-web-site main.page,
+    body.exe-web-site #siteFooter {
+        padding-left: 20px !important;
+        padding-right: 20px !important;
+    }
+    body.exe-web-site .exe-content {
+        box-shadow: none !important;
+    }
+}
+
+
+/* ==========================================================
+   EVOLIT 1.17 — índice en tarjeta redondeada, referencia Zen
+   Conserva el verde petróleo EVOLIT y elimina el diente de león.
+   ========================================================== */
+
+/* Desktop: #siteNav is the real sidebar element in eXeLearning 4.0.6.
+   It becomes an independent card with breathing room around every edge. */
+@media (min-width: 676px) {
+    body.exe-web-site #siteNav {
+        position: fixed !important;
+        top: calc(var(--exe-logos-height) + var(--exe-bar-height) + 10px) !important;
+        bottom: 8px !important;
+        left: 6px !important;
+        right: auto !important;
+        width: 300px !important;
+        height: auto !important;
+        min-height: 0 !important;
+        max-height: none !important;
+        margin: 0 !important;
+        padding: 12px 8px 18px !important;
+        box-sizing: border-box !important;
+        border-radius: 18px !important;
+        overflow-x: hidden !important;
+        overflow-y: auto !important;
+        background-color: #064f52 !important;
+        background-image: url("img/evolit-books-texture.svg") !important;
+        background-repeat: repeat !important;
+        background-position: center top !important;
+        background-size: 570px auto !important;
+        background-attachment: local !important;
+        box-shadow: 0 3px 14px rgba(4, 48, 50, .10);
+        z-index: 98 !important;
+    }
+
+    /* No continuous petroleum rail behind the card: the card itself
+       supplies the sidebar color. Keep the content offset coordinated. */
+    body.exe-web-site .exe-content {
+        box-shadow: none !important;
+        background-color: #f1f9f8;
+    }
+    body.exe-web-site main.page {
+        padding-left: 320px !important;
+        padding-right: 40px !important;
+    }
+    body.exe-web-site #siteFooter {
+        padding-left: 340px !important;
+        padding-right: 40px !important;
+    }
+
+    body.exe-web-site.siteNav-off #siteNav {
+        display: none !important;
+    }
+    body.exe-web-site.siteNav-off main.page,
+    body.exe-web-site.siteNav-off #siteFooter {
+        padding-left: 40px !important;
+    }
+}
+
+/* Mobile/tablet: retain the native stacked menu, but give it the same
+   rounded-card treatment and remove the dandelion completely. */
+@media (max-width: 675.98px) {
+    body.exe-web-site #siteNav {
+        position: relative !important;
+        top: auto !important;
+        left: auto !important;
+        right: auto !important;
+        bottom: auto !important;
+        width: calc(100% - 12px) !important;
+        height: auto !important;
+        min-height: 0 !important;
+        max-height: none !important;
+        margin: 6px !important;
+        padding: 12px 8px 18px !important;
+        float: none !important;
+        box-sizing: border-box !important;
+        border-radius: 18px !important;
+        overflow: hidden !important;
+        background-color: #064f52 !important;
+        background-image: url("img/evolit-books-texture.svg") !important;
+        background-repeat: repeat !important;
+        background-position: center top !important;
+        background-size: 480px auto !important;
+        box-shadow: 0 3px 14px rgba(4, 48, 50, .10);
+    }
+    body.exe-web-site .exe-content {
+        box-shadow: none !important;
+    }
+}
+
+
+/* ==========================================================
+   EVOLIT 1.18 — correct position of the day/night toggle
+   Keep the native #darkModeToggler control so its moon/sun sprite
+   continues to switch with eXeLearning's dark-mode state.
+   ========================================================== */
+
+/* Wide layout: place the toggle to the left of the Previous button.
+   Previous: right 164px, width 130px; toggle: 50px; gaps: 14px. */
+@media (min-width: 768px) {
+    body.exe-web-site #darkModeToggler {
+        position: fixed !important;
+        top: calc(var(--exe-logos-height) + (var(--exe-bar-height) - 50px) / 2) !important;
+        right: 308px !important;
+        left: auto !important;
+        width: 50px !important;
+        height: 50px !important;
+        z-index: 103 !important;
+        scale: 0.92 !important;
+    }
+
+    body.exe-web-site .page-counter {
+        right: 372px !important;
+    }
+}
+
+/* Compact navigation: retain a responsive gap before the Previous button.
+   The icon itself changes from moon to sun through the original Kids sprite. */
+@media (min-width: 676px) and (max-width: 767.98px) {
+    body.exe-web-site #darkModeToggler {
+        position: fixed !important;
+        top: calc(var(--exe-logos-height) + (var(--exe-bar-height) - 50px) / 2) !important;
+        right: 130px !important;
+        left: auto !important;
+        z-index: 103 !important;
+    }
+}
+
+
+/* EVOLIT 1.19 — cleaner content header: remove the lizard illustration. */
+body.exe-web-site main.page,
+body.exe-web-site main.page:has(.page-title),
+body.exe-export main.page {
+    background-image: none !important;
+}
+
+
+/* ==========================================================
+   EVOLIT 1.20 — armonización cromática de la barra superior
+   Paleta autorizada: barra verde azulado medio, título blanco.
+   Índice, textura, contenidos y navegación se conservan.
+   ========================================================== */
+body.exe-web-site .nav-buttons {
+    background: #087F80 !important;
+    background-color: #087F80 !important;
+    background-image: none !important;
+}
+
+body.exe-web-site #topBarTitle,
+body.exe-web-site #topBarTitle *,
+body.exe-web-site .nav-buttons .top-bar-title,
+body.exe-web-site .nav-buttons .top-bar-title *,
+body.exe-web-site .nav-buttons .package-title,
+body.exe-web-site .nav-buttons .package-title * {
+    color: #FFFFFF !important;
+    text-shadow: none !important;
+}
+
+/* Navigation controls retain their shape and positions, with subtle
+   translucent white surfaces and borders against the darker teal bar. */
+body.exe-web-site .nav-buttons .nav-button-left,
+body.exe-web-site .nav-buttons .nav-button-right {
+    color: #FFFFFF !important;
+    border-color: rgba(255, 255, 255, .34) !important;
+    background-color: rgba(255, 255, 255, .13) !important;
+}
+
+body.exe-web-site .nav-buttons .nav-button-left:hover,
+body.exe-web-site .nav-buttons .nav-button-right:hover {
+    background-color: rgba(255, 255, 255, .23) !important;
+}
+
+body.exe-web-site #siteNavToggler,
+body.exe-web-site #searchBarToggler,
+body.exe-web-site #darkModeToggler {
+    color: #FFFFFF !important;
+}
+
+/* Preserve the native moon/sun icon artwork and its state switching. */
+body.exe-web-site #darkModeToggler img,
+body.exe-web-site #darkModeToggler svg {
+    opacity: 1;
+}
+
+
+/* ==========================================================
+   EVOLIT 1.21 — propuesta B: barra aqua clara y ligera
+   La barra se integra con el fondo de contenidos; el índice
+   petróleo conserva el protagonismo. No se altera la geometría.
+   ========================================================== */
+body.exe-web-site .nav-buttons {
+    background: #DDF2EF !important;
+    background-color: #DDF2EF !important;
+    background-image: none !important;
+    box-shadow: 0 4px 16px rgba(4, 48, 50, .08) !important;
+}
+
+/* Title and main controls use deep teal for clear contrast. */
+body.exe-web-site #topBarTitle,
+body.exe-web-site #topBarTitle *,
+body.exe-web-site .nav-buttons .top-bar-title,
+body.exe-web-site .nav-buttons .top-bar-title *,
+body.exe-web-site .nav-buttons .package-title,
+body.exe-web-site .nav-buttons .package-title * {
+    color: #07575A !important;
+    text-shadow: none !important;
+}
+
+/* Keep the full project title legible at narrower desktop widths. */
+@media (min-width: 676px) {
+    body.exe-web-site #topBarTitle {
+        font-size: clamp(17px, 1.8vw, 24px) !important;
+        white-space: nowrap !important;
+        overflow: visible !important;
+        text-overflow: clip !important;
+    }
+}
+
+/* Previous is a white outlined/soft button; Next is the accent button. */
+body.exe-web-site .nav-buttons .nav-button-left {
+    color: #07575A !important;
+    border-color: rgba(7, 87, 90, .22) !important;
+    background: #FFFFFF !important;
+}
+body.exe-web-site .nav-buttons .nav-button-right {
+    color: #FFFFFF !important;
+    border-color: #087F80 !important;
+    background: #087F80 !important;
+}
+body.exe-web-site .nav-buttons .nav-button-left:hover {
+    background: #F3FBFA !important;
+}
+body.exe-web-site .nav-buttons .nav-button-right:hover {
+    background: #066D70 !important;
+}
+
+/* Menu and theme toggle use the same deep teal as the title.
+   Native toggle element remains intact so moon/sun behavior is preserved. */
+body.exe-web-site #siteNavToggler,
+body.exe-web-site #searchBarToggler,
+body.exe-web-site #darkModeToggler {
+    color: #07575A !important;
+}
+body.exe-web-site #darkModeToggler img,
+body.exe-web-site #darkModeToggler svg {
+    opacity: 1;
+}
+
+
+/* ==========================================================
+   EVOLIT 1.22 — propuesta A: barra clara con línea turquesa
+   + corrección de contraste de la flecha Anterior.
+   ========================================================== */
+body.exe-web-site .nav-buttons {
+    background: #F7FBFA !important;
+    background-color: #F7FBFA !important;
+    background-image: none !important;
+    border: 1px solid #B9E2DD !important;
+    box-shadow: 0 4px 16px rgba(4, 48, 50, .07) !important;
+    position: relative;
+}
+
+/* Aqua accent line along the lower edge of the top bar. */
+body.exe-web-site .nav-buttons::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 4px;
+    background: #49BDB3;
+    border-radius: 0 0 18px 18px;
+    pointer-events: none;
+}
+
+/* Deep-teal title and controls against the light surface. */
+body.exe-web-site #topBarTitle,
+body.exe-web-site #topBarTitle *,
+body.exe-web-site .nav-buttons .top-bar-title,
+body.exe-web-site .nav-buttons .top-bar-title *,
+body.exe-web-site .nav-buttons .package-title,
+body.exe-web-site .nav-buttons .package-title * {
+    color: #07575A !important;
+    text-shadow: none !important;
+}
+
+body.exe-web-site #siteNavToggler,
+body.exe-web-site #searchBarToggler,
+body.exe-web-site #darkModeToggler {
+    color: #07575A !important;
+}
+
+/* Previous button: both label and arrow must be dark teal.
+   Apply to nested icon/svg/pseudo elements used by Kids versions. */
+body.exe-web-site .nav-buttons .nav-button-left,
+body.exe-web-site .nav-buttons .nav-button-left *,
+body.exe-web-site .nav-buttons .nav-button-left::before,
+body.exe-web-site .nav-buttons .nav-button-left::after {
+    color: #07575A !important;
+    fill: #07575A !important;
+    stroke: #07575A !important;
+    border-color: #B9E2DD !important;
+    background-color: #FFFFFF !important;
+    opacity: 1 !important;
+}
+
+body.exe-web-site .nav-buttons .nav-button-left svg,
+body.exe-web-site .nav-buttons .nav-button-left svg path,
+body.exe-web-site .nav-buttons .nav-button-left i,
+body.exe-web-site .nav-buttons .nav-button-left .icon {
+    color: #07575A !important;
+    fill: #07575A !important;
+    stroke: #07575A !important;
+    opacity: 1 !important;
+}
+
+/* Next remains the accent action. */
+body.exe-web-site .nav-buttons .nav-button-right,
+body.exe-web-site .nav-buttons .nav-button-right *,
+body.exe-web-site .nav-buttons .nav-button-right svg,
+body.exe-web-site .nav-buttons .nav-button-right svg path {
+    color: #FFFFFF !important;
+    fill: #FFFFFF !important;
+    stroke: #FFFFFF !important;
+    border-color: #087F80 !important;
+    background-color: #087F80 !important;
+    opacity: 1 !important;
+}
+
+body.exe-web-site .nav-buttons .nav-button-left:hover {
+    background-color: #F1F9F8 !important;
+}
+body.exe-web-site .nav-buttons .nav-button-right:hover {
+    background-color: #066D70 !important;
+}
+
+/* Preserve the native moon/sun artwork and its mode-switch behavior. */
+body.exe-web-site #darkModeToggler img,
+body.exe-web-site #darkModeToggler svg {
+    opacity: 1;
+}
+
+
+/* ==========================================================
+   EVOLIT 1.23 — contraste de iconos en la barra superior
+   Corrige menú, luna/sol y flecha de Anterior.
+   Conserva estructura, posiciones y comportamiento nativo.
+   ========================================================== */
+
+/* Hamburger/menu control: dark petroleum icon on the pale bar. */
+body.exe-web-site .nav-buttons #siteNavToggler,
+body.exe-web-site .nav-buttons #siteNavToggler *,
+body.exe-web-site .nav-buttons .siteNavToggler,
+body.exe-web-site .nav-buttons .siteNavToggler *,
+body.exe-web-site .nav-buttons .nav-toggler,
+body.exe-web-site .nav-buttons .nav-toggler * {
+    color: #07575A !important;
+    fill: #07575A !important;
+    stroke: #07575A !important;
+    opacity: 1 !important;
+}
+
+/* Day/night toggle: ensure its native icon is visible in both states.
+   Use CSS filter for image-based Kids sprites while preserving the toggle. */
+body.exe-web-site .nav-buttons #darkModeToggler,
+body.exe-web-site .nav-buttons #darkModeToggler * {
+    color: #07575A !important;
+    fill: #07575A !important;
+    stroke: #07575A !important;
+    opacity: 1 !important;
+}
+body.exe-web-site .nav-buttons #darkModeToggler img {
+    filter: brightness(0) saturate(100%) invert(23%) sepia(27%) saturate(1230%) hue-rotate(137deg) brightness(91%) contrast(96%) !important;
+    opacity: 1 !important;
+}
+
+/* Previous: force the arrow and label to petroleum. Kids versions may
+   render the arrow as SVG, icon font, pseudo-element or background sprite. */
+body.exe-web-site .nav-buttons .nav-button-left,
+body.exe-web-site .nav-buttons .nav-button-left *,
+body.exe-web-site .nav-buttons .nav-button-left::before,
+body.exe-web-site .nav-buttons .nav-button-left::after {
+    color: #07575A !important;
+    fill: #07575A !important;
+    stroke: #07575A !important;
+    opacity: 1 !important;
+}
+body.exe-web-site .nav-buttons .nav-button-left svg,
+body.exe-web-site .nav-buttons .nav-button-left svg *,
+body.exe-web-site .nav-buttons .nav-button-left i,
+body.exe-web-site .nav-buttons .nav-button-left .icon,
+body.exe-web-site .nav-buttons .nav-button-left [class*="icon"],
+body.exe-web-site .nav-buttons .nav-button-left [class*="arrow"] {
+    color: #07575A !important;
+    fill: #07575A !important;
+    stroke: #07575A !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+/* Keep the Next arrow white on the teal accent button. */
+body.exe-web-site .nav-buttons .nav-button-right,
+body.exe-web-site .nav-buttons .nav-button-right *,
+body.exe-web-site .nav-buttons .nav-button-right::before,
+body.exe-web-site .nav-buttons .nav-button-right::after,
+body.exe-web-site .nav-buttons .nav-button-right svg,
+body.exe-web-site .nav-buttons .nav-button-right svg * {
+    color: #FFFFFF !important;
+    fill: #FFFFFF !important;
+    stroke: #FFFFFF !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+
+/* ==========================================================
+   EVOLIT 1.24 — definitive contrast fix for Kids sprite icons
+   Kids draws these icons as background sprites, not SVG/text.
+   Use an exact recolored copy of the sprite sheet so the icon itself
+   changes color without applying filters to the button surface.
+   ========================================================== */
+body.exe-web-site #siteNavToggler,
+body.exe-web-site #searchBarToggler,
+body.exe-web-site #darkModeToggler {
+    background-image: url("img/icons-petroleum.png") !important;
+    filter: none !important;
+    opacity: 1 !important;
+}
+
+/* Desktop Previous button uses a background sprite on the control. */
+body.exe-web-site .nav-buttons .nav-button-left {
+    background-image: url("img/icons-petroleum.png") !important;
+    filter: none !important;
+    opacity: 1 !important;
+}
+
+/* Compact layout renders the Previous arrow in ::before. */
+body.exe-web-site .nav-buttons .nav-button-left::before {
+    background-image: url("img/icons-petroleum.png") !important;
+    filter: none !important;
+    opacity: 1 !important;
+}
+
+/* Keep the Next arrow on its original white sprite. Do not filter the
+   whole button: that would also recolor its teal background. */
+body.exe-web-site .nav-buttons .nav-button-right {
+    filter: none !important;
+}
+body.exe-web-site .nav-buttons .nav-button-right::after {
+    background-image: url("img/icons.png") !important;
+    filter: none !important;
+    opacity: 1 !important;
+}
+
+
+/* ==========================================================
+   EVOLIT 1.25 — unified navigation buttons and clean top bar
+   ========================================================== */
+
+/* Remove the aqua stripe below the header; retain only its outline. */
+body.exe-web-site .nav-buttons::after {
+    content: none !important;
+    display: none !important;
+}
+body.exe-web-site .nav-buttons {
+    border: 2px solid #B9E2DD !important;
+    box-shadow: 0 4px 16px rgba(4, 48, 50, .07) !important;
+}
+
+/* Both navigation buttons share one consistent accent treatment. */
+body.exe-web-site .nav-buttons .nav-button-left,
+body.exe-web-site .nav-buttons .nav-button-right {
+    background-color: #087F80 !important;
+    background-image: none !important;
+    color: #FFFFFF !important;
+    border: 1px solid #087F80 !important;
+    box-shadow: none !important;
+    text-decoration: none !important;
+    filter: none !important;
+    opacity: 1 !important;
+}
+
+/* Remove the stray sprite sheet painted across the Previous button.
+   Recreate only the left-arrow glyph in its dedicated pseudo-element. */
+body.exe-web-site .nav-buttons .nav-button-left {
+    background-image: none !important;
+    background-repeat: no-repeat !important;
+    background-position: initial !important;
+}
+body.exe-web-site .nav-buttons .nav-button-left::before {
+    content: "" !important;
+    display: block !important;
+    flex: 0 0 18px !important;
+    width: 18px !important;
+    height: 18px !important;
+    background-image: url("img/icons-petroleum.png") !important;
+    background-repeat: no-repeat !important;
+    background-size: auto 40px !important;
+    background-position: -91px -10px !important;
+    filter: none !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+/* The right arrow remains white on the same teal button. */
+body.exe-web-site .nav-buttons .nav-button-right::after {
+    content: "" !important;
+    display: block !important;
+    flex: 0 0 18px !important;
+    width: 18px !important;
+    height: 18px !important;
+    background-image: url("img/icons.png") !important;
+    background-repeat: no-repeat !important;
+    background-size: auto 40px !important;
+    background-position: -131px -10px !important;
+    filter: none !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+/* White labels and glyphs for both buttons, including hover/focus. */
+body.exe-web-site .nav-buttons .nav-button-left *,
+body.exe-web-site .nav-buttons .nav-button-right *,
+body.exe-web-site .nav-buttons .nav-button-left::before,
+body.exe-web-site .nav-buttons .nav-button-right::after {
+    color: #FFFFFF !important;
+    fill: #FFFFFF !important;
+    stroke: #FFFFFF !important;
+}
+body.exe-web-site .nav-buttons .nav-button-left:hover,
+body.exe-web-site .nav-buttons .nav-button-left:focus,
+body.exe-web-site .nav-buttons .nav-button-right:hover,
+body.exe-web-site .nav-buttons .nav-button-right:focus {
+    background-color: #066D70 !important;
+    border-color: #066D70 !important;
+    color: #FFFFFF !important;
+    text-decoration: none !important;
+}
+
+/* Prevent legacy rules from adding an underline or decorative bar
+   beneath the Previous control. */
+body.exe-web-site .nav-buttons .nav-button-left::after {
+    content: none !important;
+    display: none !important;
+    background: none !important;
+    box-shadow: none !important;
+}
+body.exe-web-site .nav-buttons .nav-button-left {
+    text-decoration: none !important;
+    box-shadow: none !important;
+}
+
+
+/* ==========================================================
+   EVOLIT 1.26 — fix inner white blocks in Previous button
+   Cause: legacy 1.23 rules assigned white backgrounds to every
+   descendant and to the ::before arrow pseudo-element.
+   Keep the teal button surface; make its inner parts transparent.
+   ========================================================== */
+body.exe-web-site .nav-buttons .nav-button-left,
+body.exe-web-site .nav-buttons .nav-button-left *,
+body.exe-web-site .nav-buttons .nav-button-left::before,
+body.exe-web-site .nav-buttons .nav-button-left::after {
+    background-color: transparent !important;
+    background-repeat: no-repeat !important;
+}
+
+body.exe-web-site .nav-buttons .nav-button-left {
+    background-color: #087F80 !important;
+    background-image: none !important;
+    color: #FFFFFF !important;
+}
+
+body.exe-web-site .nav-buttons .nav-button-left *,
+body.exe-web-site .nav-buttons .nav-button-left span,
+body.exe-web-site .nav-buttons .nav-button-left span span {
+    background: transparent !important;
+    color: #FFFFFF !important;
+    fill: #FFFFFF !important;
+    stroke: #FFFFFF !important;
+    box-shadow: none !important;
+    border: 0 !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+/* Arrow sprite without a white tile behind it. */
+body.exe-web-site .nav-buttons .nav-button-left::before {
+    content: "" !important;
+    background-color: transparent !important;
+    background-image: url("img/icons-petroleum.png") !important;
+    background-repeat: no-repeat !important;
+    background-size: auto 40px !important;
+    background-position: -91px -10px !important;
+    filter: brightness(0) invert(1) !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+/* The label must remain visible and must not inherit any white block. */
+body.exe-web-site .nav-buttons .nav-button-left .nav-button-label,
+body.exe-web-site .nav-buttons .nav-button-left span,
+body.exe-web-site .nav-buttons .nav-button-left span span {
+    background-color: transparent !important;
+    color: #FFFFFF !important;
+}
+
+/* Do not alter the matching Next button. */
+
+
+/* ==========================================================
+   EVOLIT 1.27 — barra aqua empolvado
+   Fondo intermedio para armonizar índice petróleo y contenido
+   claro. Se conservan botones, iconos y estructura actuales.
+   ========================================================== */
+body.exe-web-site .nav-buttons {
+    background: #D5ECE8 !important;
+    background-color: #D5ECE8 !important;
+    border-color: #B5DFD9 !important;
+    box-shadow: 0 4px 16px rgba(4, 48, 50, .06) !important;
+}
+
+/* Título y controles de utilidad en verde petróleo. */
+body.exe-web-site #topBarTitle,
+body.exe-web-site #topBarTitle *,
+body.exe-web-site .nav-buttons .top-bar-title,
+body.exe-web-site .nav-buttons .top-bar-title *,
+body.exe-web-site .nav-buttons .package-title,
+body.exe-web-site .nav-buttons .package-title *,
+body.exe-web-site .nav-buttons #siteNavToggler,
+body.exe-web-site .nav-buttons #searchBarToggler,
+body.exe-web-site .nav-buttons #darkModeToggler {
+    color: #07575A !important;
+}
+
+/* Mantener los dos botones de navegación turquesa y sus iconos blancos. */
+body.exe-web-site .nav-buttons .nav-button-left,
+body.exe-web-site .nav-buttons .nav-button-right {
+    background-color: #087F80 !important;
+    border-color: #087F80 !important;
+    color: #FFFFFF !important;
+}
+body.exe-web-site .nav-buttons .nav-button-left *,
+body.exe-web-site .nav-buttons .nav-button-right *,
+body.exe-web-site .nav-buttons .nav-button-left::before,
+body.exe-web-site .nav-buttons .nav-button-right::after {
+    color: #FFFFFF !important;
+    fill: #FFFFFF !important;
+    stroke: #FFFFFF !important;
+}
+
+
+/* ==========================================================
+   EVOLIT 1.28 — identidad corporativa integrada
+   Árbol completo en el índice + marca de agua parcial en contenidos.
+   ========================================================== */
+
+/* Full emblem at the bottom of the petroleum index card.
+   It is a decorative layer and never participates in menu layout. */
+@media (min-width: 676px) {
+    body.exe-web-site #siteNav {
+        position: fixed !important;
+        isolation: isolate;
+    }
+    body.exe-web-site #siteNav::after {
+        content: "" !important;
+        display: block !important;
+        position: absolute !important;
+        left: 50% !important;
+        bottom: 20px !important;
+        transform: translateX(-50%) !important;
+        width: 148px !important;
+        height: 148px !important;
+        background: url("img/evolit-tree-index.png") center / contain no-repeat !important;
+        z-index: 0 !important;
+        pointer-events: none !important;
+    }
+    body.exe-web-site #siteNav > ul {
+        position: relative !important;
+        z-index: 1 !important;
+    }
+}
+
+/* The same symbol is oversized and intentionally clipped by the
+   content canvas: approximately 60% of the 440px mark is visible.
+   Opacity is baked into the PNG (15%) to keep it subtle and stable. */
+@media (min-width: 676px) {
+    body.exe-web-site main.page {
+        background-image: url("img/evolit-tree-watermark.png") !important;
+        background-repeat: no-repeat !important;
+        background-position: right -88px top -110px !important;
+        background-size: 440px 440px !important;
+    }
+}
+
+/* On narrow screens the sidebar becomes stacked and the large watermark
+   is suppressed to avoid competing with headings and text. */
+@media (max-width: 675.98px) {
+    body.exe-web-site #siteNav::after {
+        content: none !important;
+        display: none !important;
+    }
+    body.exe-web-site main.page {
+        background-image: none !important;
+    }
+}
+
+/* The watermark and emblem are decorative, not interactive content. */
+body.exe-web-site #siteNav::after,
+body.exe-web-site main.page {
+    pointer-events: auto;
+}
+
+
+/* ==========================================================
+   EVOLIT 1.29 — reparación de la marca de agua superior derecha
+   En 1.28 se usó background-position sobre main.page, cuyo ancho
+   real puede exceder el viewport por el padding lateral del layout.
+   Por eso el símbolo quedaba fuera de la zona visible.
+   Ahora se ancla al borde derecho de la ventana con un pseudo-elemento.
+   ========================================================== */
+
+/* Remove the old background-position implementation. */
+body.exe-web-site main.page {
+    background-image: none !important;
+}
+
+/* Anchor the decorative mark to the visible viewport, not to the
+   potentially over-wide main.page box. 264px of a 440px mark remain
+   visible (60% of its width) at the upper-right content edge. */
+@media (min-width: 676px) {
+    body.exe-web-site main.page {
+        position: relative !important;
+        isolation: isolate !important;
+    }
+
+    body.exe-web-site main.page::after {
+        content: "" !important;
+        display: block !important;
+        position: fixed !important;
+        top: calc(var(--exe-bar-height, 82px) + 45px) !important;
+        right: -176px !important;
+        width: 440px !important;
+        height: 440px !important;
+        background-image: url("img/evolit-tree-watermark.png") !important;
+        background-repeat: no-repeat !important;
+        background-position: center !important;
+        background-size: contain !important;
+        opacity: 1 !important; /* PNG already carries 15% opacity */
+        z-index: 0 !important;
+        pointer-events: none !important;
+    }
+
+    /* Keep headings and learning content above the decorative watermark. */
+    body.exe-web-site main.page > * {
+        position: relative;
+        z-index: 1;
+    }
+}
+
+/* Keep the responsive/mobile layout clean. */
+@media (max-width: 675.98px) {
+    body.exe-web-site main.page::after {
+        content: none !important;
+        display: none !important;
+    }
+}
+
+
+/* ==========================================================
+   EVOLIT 1.30 — watermark fully visible, retaining 440x440px
+   Anchored to the upper-right of the visible content viewport.
+   ========================================================== */
+@media (min-width: 676px) {
+    body.exe-web-site main.page::after {
+        position: fixed !important;
+        top: 154px !important;
+        right: 24px !important;
+        width: 440px !important;
+        height: 440px !important;
+        max-width: none !important;
+        max-height: none !important;
+        background-size: 440px 440px !important;
+        background-position: center !important;
+        background-repeat: no-repeat !important;
+        transform: none !important;
+    }
+}
+
+
+/* ==========================================================
+   EVOLIT 1.31 — opción A: marca junto al título principal
+   Conserva el recurso de 440x440px; se desplaza hacia el interior
+   para que se reconozca en el espacio libre junto al encabezado.
+   Opacidad del recurso ajustada al 20%.
+   ========================================================== */
+@media (min-width: 676px) {
+    body.exe-web-site main.page {
+        position: relative !important;
+        isolation: isolate !important;
+    }
+
+    body.exe-web-site main.page::after {
+        content: "" !important;
+        display: block !important;
+        position: fixed !important;
+        top: calc(var(--exe-bar-height, 84px) + 42px) !important;
+        right: 34px !important;
+        width: 440px !important;
+        height: 440px !important;
+        max-width: none !important;
+        max-height: none !important;
+        background-image: url("img/evolit-tree-watermark.png") !important;
+        background-repeat: no-repeat !important;
+        background-position: center !important;
+        background-size: 440px 440px !important;
+        transform: none !important;
+        z-index: 0 !important;
+        pointer-events: none !important;
+    }
+
+    /* Content stays above the watermark, so text and interactive blocks
+       remain fully readable. The illustration is visible in the open
+       title/heading area instead of being hidden beneath content cards. */
+    body.exe-web-site main.page > * {
+        position: relative;
+        z-index: 1;
+    }
+}
+
+@media (max-width: 675.98px) {
+    body.exe-web-site main.page::after {
+        content: none !important;
+        display: none !important;
+    }
+}
+
+
+/* ==========================================================
+   EVOLIT 1.32 — opción C: marca integrada en la cabecera de página
+   La ilustración queda anclada al bloque del título, no al viewport
+   ni al lienzo completo. El overflow del encabezado la recorta para
+   que no entre en la zona de iDevices.
+   ========================================================== */
+
+/* Disable the previous fixed watermark, which could sit behind iDevices. */
+@media (min-width: 676px) {
+    body.exe-web-site main.page::after {
+        content: none !important;
+        display: none !important;
+    }
+
+    body.exe-web-site .exe-content .page-header {
+        position: relative !important;
+        isolation: isolate !important;
+        overflow: hidden !important;
+        min-height: 210px !important;
+        box-sizing: border-box !important;
+    }
+
+    body.exe-web-site .exe-content .page-header::after {
+        content: "" !important;
+        display: block !important;
+        position: absolute !important;
+        top: -112px !important;
+        right: 0 !important;
+        width: 440px !important;
+        height: 440px !important;
+        background-image: url("img/evolit-tree-watermark.png") !important;
+        background-repeat: no-repeat !important;
+        background-position: center !important;
+        background-size: 440px 440px !important;
+        opacity: 1 !important; /* PNG itself carries 20% opacity */
+        z-index: 0 !important;
+        pointer-events: none !important;
+    }
+
+    body.exe-web-site .exe-content .page-header > * {
+        position: relative;
+        z-index: 1;
+    }
+}
+
+/* Keep the compact responsive layout unchanged on narrow screens. */
+@media (max-width: 675.98px) {
+    body.exe-web-site .exe-content .page-header::after {
+        content: none !important;
+        display: none !important;
+    }
+}
+
+
+/* ==========================================================
+   EVOLIT 1.33 — cabecera compacta
+   Reduce el espacio entre el título y el primer iDevice.
+   El árbol sigue siendo un adorno absoluto de 440x440px:
+   no participa en el cálculo de altura del encabezado.
+   ========================================================== */
+@media (min-width: 676px) {
+    body.exe-web-site .exe-content .page-header {
+        min-height: 0 !important;
+        height: auto !important;
+        padding-top: 10px !important;
+        padding-bottom: 24px !important;
+        margin-bottom: 26px !important;
+        box-sizing: border-box !important;
+    }
+
+    body.exe-web-site .exe-content .page-header::after {
+        top: -150px !important;
+        right: 0 !important;
+        width: 440px !important;
+        height: 440px !important;
+        background-size: 440px 440px !important;
+    }
+
+    /* Keep the title and accent line compact, without adding
+       extra vertical space below the heading. */
+    body.exe-web-site .exe-content .page-header h1,
+    body.exe-web-site .exe-content .page-header h2 {
+        margin-bottom: 14px !important;
+    }
+}
+
+@media (max-width: 675.98px) {
+    body.exe-web-site .exe-content .page-header {
+        min-height: 0 !important;
+        padding-bottom: 18px !important;
+        margin-bottom: 20px !important;
+    }
+}
+
+
+/* ==========================================================
+   EVOLIT 1.34 — recuperación de logotipos en pantallas móviles
+   Escritorio sin cambios. En móvil los elementos decorativos
+   se recolocan y reducen para evitar solapamientos.
+   ========================================================== */
+@media (max-width: 675.98px) {
+
+    /* Logotipo completo en la zona inferior del índice móvil.
+       Se conserva la textura y se reserva espacio para que no
+       invada los enlaces de navegación. */
+    body.exe-web-site #siteNav {
+        position: relative !important;
+        isolation: isolate !important;
+        padding-bottom: 142px !important;
+        box-sizing: border-box !important;
+    }
+
+    body.exe-web-site #siteNav::after {
+        content: "" !important;
+        display: block !important;
+        position: absolute !important;
+        width: 112px !important;
+        height: 112px !important;
+        right: 18px !important;
+        bottom: 16px !important;
+        left: auto !important;
+        top: auto !important;
+        transform: none !important;
+        background-image: url("img/evolit-tree-index.png") !important;
+        background-repeat: no-repeat !important;
+        background-position: center !important;
+        background-size: contain !important;
+        z-index: 2 !important;
+        pointer-events: none !important;
+    }
+
+    /* Árbol decorativo de contenidos: visible en móvil, reducido
+       a 210px y colocado en la esquina superior derecha del bloque
+       del título. El encabezado recorta el excedente. */
+    body.exe-web-site .exe-content .page-header {
+        position: relative !important;
+        isolation: isolate !important;
+        overflow: hidden !important;
+        min-height: 0 !important;
+        padding-top: 12px !important;
+        padding-bottom: 22px !important;
+        margin-bottom: 20px !important;
+        box-sizing: border-box !important;
+    }
+
+    body.exe-web-site .exe-content .page-header::after {
+        content: "" !important;
+        display: block !important;
+        position: absolute !important;
+        top: -48px !important;
+        right: -42px !important;
+        width: 210px !important;
+        height: 210px !important;
+        background-image: url("img/evolit-tree-watermark.png") !important;
+        background-repeat: no-repeat !important;
+        background-position: center !important;
+        background-size: 210px 210px !important;
+        opacity: 1 !important;
+        z-index: 0 !important;
+        pointer-events: none !important;
+    }
+
+    body.exe-web-site .exe-content .page-header > * {
+        position: relative;
+        z-index: 1;
+    }
+}
+
+
+/* ==========================================================
+   EVOLIT 1.35 — ajuste de luna y flechas en navegación móvil
+   - Luna/sol centrado verticalmente dentro de la barra.
+   - En teléfonos estrechos, botones compactos con flechas limpias
+     centradas, sin mosaicos ni sprites desalineados.
+   - En pantallas móviles más anchas se conservan las etiquetas.
+   ========================================================== */
+
+/* Tablet / móvil ancho: luna centrada respecto a la barra y botones
+   con proporciones uniformes. Se conserva el interruptor nativo. */
+@media (min-width: 421px) and (max-width: 675.98px) {
+    body.exe-web-site .nav-buttons {
+        position: fixed !important;
+        isolation: isolate !important;
+    }
+
+    body.exe-web-site .nav-buttons #darkModeToggler {
+        position: absolute !important;
+        top: 50% !important;
+        left: 16px !important;
+        right: auto !important;
+        transform: translateY(-50%) !important;
+        width: 42px !important;
+        height: 42px !important;
+        margin: 0 !important;
+        z-index: 103 !important;
+    }
+
+    body.exe-web-site .nav-buttons .nav-button-left,
+    body.exe-web-site .nav-buttons .nav-button-right {
+        top: 50% !important;
+        transform: translateY(-50%) !important;
+        height: 54px !important;
+        min-height: 54px !important;
+        min-width: 108px !important;
+        width: 108px !important;
+        padding: 0 12px !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        box-sizing: border-box !important;
+        border-radius: 13px !important;
+        background-color: #087F80 !important;
+        background-image: none !important;
+        color: #FFFFFF !important;
+        filter: none !important;
+    }
+
+    body.exe-web-site .nav-buttons .nav-button-right {
+        right: 10px !important;
+    }
+
+    body.exe-web-site .nav-buttons .nav-button-left {
+        right: 128px !important;
+    }
+
+    body.exe-web-site .nav-buttons .nav-button-left::before,
+    body.exe-web-site .nav-buttons .nav-button-right::after {
+        font-family: Arial, sans-serif !important;
+        font-size: 27px !important;
+        font-weight: 400 !important;
+        line-height: 1 !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        flex: 0 0 24px !important;
+        width: 24px !important;
+        height: 30px !important;
+        background: none !important;
+        background-image: none !important;
+        color: #FFFFFF !important;
+        filter: none !important;
+    }
+
+    body.exe-web-site .nav-buttons .nav-button-left::before {
+        content: "←" !important;
+    }
+
+    body.exe-web-site .nav-buttons .nav-button-right::after {
+        content: "→" !important;
+    }
+}
+
+/* Narrow phones: icon-only buttons with balanced spacing.
+   The labels remain available to assistive technologies. */
+@media (max-width: 420px) {
+    body.exe-web-site .nav-buttons {
+        position: fixed !important;
+        isolation: isolate !important;
+    }
+
+    body.exe-web-site .nav-buttons #darkModeToggler {
+        position: absolute !important;
+        top: 50% !important;
+        left: 12px !important;
+        right: auto !important;
+        transform: translateY(-50%) !important;
+        width: 38px !important;
+        height: 38px !important;
+        margin: 0 !important;
+        z-index: 103 !important;
+    }
+
+    body.exe-web-site .nav-buttons .nav-button-left,
+    body.exe-web-site .nav-buttons .nav-button-right {
+        position: absolute !important;
+        top: 50% !important;
+        transform: translateY(-50%) !important;
+        width: 54px !important;
+        min-width: 54px !important;
+        max-width: 54px !important;
+        height: 52px !important;
+        min-height: 52px !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        box-sizing: border-box !important;
+        border-radius: 13px !important;
+        background: #087F80 !important;
+        background-image: none !important;
+        border: 1px solid #087F80 !important;
+        color: #FFFFFF !important;
+        box-shadow: none !important;
+        filter: none !important;
+    }
+
+    body.exe-web-site .nav-buttons .nav-button-right {
+        right: 10px !important;
+    }
+
+    body.exe-web-site .nav-buttons .nav-button-left {
+        right: 72px !important;
+    }
+
+    /* Hide only the visual label; keep its text in the accessibility tree. */
+    body.exe-web-site .nav-buttons .nav-button-left > span,
+    body.exe-web-site .nav-buttons .nav-button-right > span,
+    body.exe-web-site .nav-buttons .nav-button-left .nav-button-label,
+    body.exe-web-site .nav-buttons .nav-button-right .nav-button-label {
+        position: absolute !important;
+        width: 1px !important;
+        height: 1px !important;
+        padding: 0 !important;
+        margin: -1px !important;
+        overflow: hidden !important;
+        clip: rect(0, 0, 0, 0) !important;
+        white-space: nowrap !important;
+        border: 0 !important;
+    }
+
+    /* Use typographic arrows rather than the misaligned Kids sprite tiles. */
+    body.exe-web-site .nav-buttons .nav-button-left::before,
+    body.exe-web-site .nav-buttons .nav-button-right::after {
+        content: "" !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        flex: 0 0 auto !important;
+        width: auto !important;
+        height: auto !important;
+        background: none !important;
+        background-image: none !important;
+        color: #FFFFFF !important;
+        font-family: Arial, sans-serif !important;
+        font-size: 31px !important;
+        font-weight: 400 !important;
+        line-height: 1 !important;
+        filter: none !important;
+    }
+
+    body.exe-web-site .nav-buttons .nav-button-left::before {
+        content: "←" !important;
+    }
+
+    body.exe-web-site .nav-buttons .nav-button-right::after {
+        content: "→" !important;
+    }
+
+    /* Remove any inherited sprite or extra decorative pseudo-element. */
+    body.exe-web-site .nav-buttons .nav-button-left,
+    body.exe-web-site .nav-buttons .nav-button-right {
+        background-position: center !important;
+        text-decoration: none !important;
+    }
+
+    body.exe-web-site .nav-buttons .nav-button-left::after,
+    body.exe-web-site .nav-buttons .nav-button-right::before {
+        content: none !important;
+        display: none !important;
+    }
+}
+
+
+/* ==========================================================
+   EVOLIT 1.38 — icono corporativo de hoja en toda la navegación
+   Usa el PNG aportado por el usuario, recortado y recoloreado
+   en blanco para armonizar con los botones turquesa petróleo.
+   Siguiente conserva la orientación original; Anterior usa
+   su reflejo horizontal. Se aplica a escritorio y móvil.
+   ========================================================== */
+body.exe-web-site .nav-buttons .nav-button-left::before,
+body.exe-web-site .nav-buttons .nav-button-right::after {
+    content: "" !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex: 0 0 27px !important;
+    width: 27px !important;
+    height: 27px !important;
+    min-width: 27px !important;
+    background-repeat: no-repeat !important;
+    background-position: center center !important;
+    background-size: contain !important;
+    font-size: 0 !important;
+    line-height: 0 !important;
+    color: transparent !important;
+    filter: none !important;
+}
+
+body.exe-web-site .nav-buttons .nav-button-left::before {
+    background-image: url("img/nav-leaf-left.png") !important;
+}
+
+body.exe-web-site .nav-buttons .nav-button-right::after {
+    background-image: url("img/nav-leaf-right.png") !important;
+}
+
+/* Desktop: a slightly larger leaf balances the visible button labels. */
+@media (min-width: 768px) {
+    body.exe-web-site .nav-buttons .nav-button-left::before,
+    body.exe-web-site .nav-buttons .nav-button-right::after {
+        flex-basis: 29px !important;
+        width: 29px !important;
+        min-width: 29px !important;
+        height: 29px !important;
+    }
+}
+
+/* Mobile/tablet: keep the leaf centered and prevent the previous
+   typographic-arrow rules from adding a second symbol. */
+@media (max-width: 675.98px) {
+    body.exe-web-site .nav-buttons .nav-button-left::before,
+    body.exe-web-site .nav-buttons .nav-button-right::after {
+        content: "" !important;
+        background-size: contain !important;
+        background-position: center !important;
+    }
+    body.exe-web-site .nav-buttons .nav-button-left::after,
+    body.exe-web-site .nav-buttons .nav-button-right::before {
+        content: none !important;
+        display: none !important;
+    }
+}
+
+/* Very narrow phones: the compact icon-only buttons get a slightly
+   larger leaf while retaining their existing dimensions and positions. */
+@media (max-width: 420px) {
+    body.exe-web-site .nav-buttons .nav-button-left::before,
+    body.exe-web-site .nav-buttons .nav-button-right::after {
+        flex-basis: 31px !important;
+        width: 31px !important;
+        min-width: 31px !important;
+        height: 31px !important;
+    }
+}
+
+
+/* ==========================================================
+   EVOLIT 1.39 — índice limpio, sin viñetas ni líneas de unión
+   Se conservan los enlaces nativos, el resaltado activo y la
+   estructura desplegable de Kids; solo desaparecen los adornos
+   de nodos, el eje vertical y los bordes de conexión.
+   ========================================================== */
+#siteNav ul,
+#siteNav li {
+    list-style: none !important;
+}
+#siteNav li::marker {
+    content: "" !important;
+}
+
+/* El eje vertical que unía las páginas principales. */
+#siteNav > ul::before,
+#siteNav > ul::after {
+    content: none !important;
+    display: none !important;
+}
+
+/* Viñetas/nodos que se dibujaban delante de cada enlace. */
+#siteNav > ul > li > a::before,
+#siteNav > ul > li > a::after,
+#siteNav > ul > li > a.highlighted-link::before,
+#siteNav > ul > li > a.highlighted-link::after,
+#siteNav > ul > li > ul a::before,
+#siteNav > ul > li > ul a::after {
+    content: none !important;
+    display: none !important;
+    background: none !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+/* Enlaces principales: alineación limpia sin hueco reservado al nodo. */
+#siteNav > ul > li > a,
+#siteNav > ul > li > a.highlighted-link {
+    padding-left: 16px !important;
+}
+
+/* Los subapartados conservan una leve sangría, pero sin línea vertical. */
+#siteNav > ul > li > ul {
+    border: 0 !important;
+    border-left: 0 !important;
+    padding-left: 0 !important;
+    margin-left: 16px !important;
+}
+
+@media (max-width: 675.98px) {
+    #siteNav > ul > li > a,
+    #siteNav > ul > li > a.highlighted-link {
+        padding-left: 14px !important;
+    }
+    #siteNav > ul > li > ul {
+        margin-left: 14px !important;
+    }
+}
+
+
+/* ==========================================================
+   EVOLIT 1.40 — ilustraciones como viñetas de títulos
+   La lagartija identifica el título principal de cada página;
+   el diente de león identifica el encabezado del contenedor
+   general de contenido. Solo se añaden adornos, sin alterar
+   estructura, interacciones ni navegación Kids.
+   ========================================================== */
+body.exe-web-site .exe-content .page-header .page-title::before {
+    content: "" !important;
+    display: inline-block !important;
+    flex: 0 0 34px !important;
+    width: 34px !important;
+    height: 46px !important;
+    margin: 0 14px 0 0 !important;
+    background: url("img/evolit-lizard-question.png") center / contain no-repeat !important;
+    vertical-align: middle !important;
+}
+
+/* The first content card is the page-level "Contenido de la página"
+   heading. Other iDevice titles keep their existing appearance. */
+body.exe-web-site main.page .box:first-child .box-head .box-title::before {
+    content: "" !important;
+    display: inline-block !important;
+    flex: 0 0 34px !important;
+    width: 34px !important;
+    height: 46px !important;
+    margin: 0 14px 0 0 !important;
+    background: url("img/evolit-dandelion.png") center / contain no-repeat !important;
+}
+
+@media (max-width: 675.98px) {
+    body.exe-web-site .exe-content .page-header .page-title::before,
+    body.exe-web-site main.page .box:first-child .box-head .box-title::before {
+        flex-basis: 29px !important;
+        width: 29px !important;
+        height: 39px !important;
+        margin-right: 10px !important;
+    }
+}
+
+/* Keep title decorations out of the editor canvas; they are a presentation
+   layer for the published/previewed learning resource only. */
+
+
+/* ==========================================================
+   EVOLIT 1.41 — títulos limpios, sin viñetas ilustradas
+   Se retiran la lagartija y la semilla/diente de león de los
+   encabezados. Se conservan tipografía, jerarquía, colores,
+   línea de acento, iconos de navegación y marca de agua.
+   ========================================================== */
+body.exe-web-site .exe-content .page-header .page-title::before,
+body.exe-web-site main.page .box:first-child .box-head .box-title::before {
+    content: none !important;
+    display: none !important;
+    background-image: none !important;
+}
+
+
+
+/* ==========================================================
+   EVOLIT 1.44 — barra superior reconstruida
+   Un único flujo Flexbox; sin coordenadas absolutas heredadas
+   para título ni controles.
+   ========================================================== */
+body.exe-web-site .nav-buttons {
+    position: fixed !important;
+    top: var(--exe-logos-height, 0px) !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    height: var(--exe-bar-height, 84px) !important;
+    display: flex !important;
+    flex-flow: row nowrap !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 14px !important;
+    padding: 0 18px !important;
+    box-sizing: border-box !important;
+    z-index: 99 !important;
+    overflow: hidden !important;
+}
+
+/* Every control is a normal flex item, vertically centered by the bar. */
+body.exe-web-site .nav-buttons #siteNavToggler,
+body.exe-web-site .nav-buttons #searchBarToggler,
+body.exe-web-site .nav-buttons #darkModeToggler {
+    position: relative !important;
+    inset: auto !important;
+    top: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    left: auto !important;
+    transform: none !important;
+    scale: 1 !important;
+    flex: 0 0 44px !important;
+    width: 44px !important;
+    min-width: 44px !important;
+    max-width: 44px !important;
+    height: 44px !important;
+    min-height: 44px !important;
+    max-height: 44px !important;
+    align-self: center !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+    z-index: 2 !important;
+}
+
+/* Menu, optional search, title, dark mode, then page navigation. */
+body.exe-web-site .nav-buttons #siteNavToggler { order: 1 !important; }
+body.exe-web-site .nav-buttons #searchBarToggler { order: 2 !important; }
+
+body.exe-web-site .nav-buttons #topBarTitle {
+    order: 3 !important;
+    position: relative !important;
+    inset: auto !important;
+    display: flex !important;
+    flex: 1 1 0% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    height: 100% !important;
+    align-self: stretch !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    justify-content: center !important;
+    margin: 0 !important;
+    padding: 0 4px !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+    color: #07575A !important;
+    text-shadow: none !important;
+    z-index: 1 !important;
+}
+
+body.exe-web-site .nav-buttons #topBarTitle p,
+body.exe-web-site .nav-buttons #topBarTitle .top-bar-title {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+    color: #07575A !important;
+    font-size: clamp(17px, 1.8vw, 24px) !important;
+    font-weight: 700 !important;
+    line-height: 1.25 !important;
+    text-align: left !important;
+}
+
+body.exe-web-site .nav-buttons #topBarTitle .top-bar-subtitle {
+    display: none !important;
+}
+
+body.exe-web-site .nav-buttons .page-counter {
+    order: 5 !important;
+    position: static !important;
+    inset: auto !important;
+    flex: 0 0 auto !important;
+    align-self: center !important;
+    margin: 0 !important;
+    line-height: 1 !important;
+}
+
+body.exe-web-site .nav-buttons #darkModeToggler {
+    order: 4 !important;
+}
+
+body.exe-web-site .nav-buttons .nav-button-left,
+body.exe-web-site .nav-buttons .nav-button-right {
+    position: relative !important;
+    inset: auto !important;
+    top: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    left: auto !important;
+    transform: none !important;
+    flex: 0 0 130px !important;
+    width: 130px !important;
+    min-width: 130px !important;
+    max-width: 130px !important;
+    height: 54px !important;
+    min-height: 54px !important;
+    align-self: center !important;
+    margin: 0 !important;
+    padding: 0 14px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    box-sizing: border-box !important;
+    border: 1px solid #087f80 !important;
+    border-radius: 13px !important;
+    background: #087f80 !important;
+    color: #ffffff !important;
+    filter: none !important;
+}
+body.exe-web-site .nav-buttons .nav-button-left { order: 6 !important; }
+body.exe-web-site .nav-buttons .nav-button-right { order: 7 !important; }
+
+body.exe-web-site .nav-buttons .nav-button-left::before,
+body.exe-web-site .nav-buttons .nav-button-right::after {
+    flex: 0 0 27px !important;
+    width: 27px !important;
+    min-width: 27px !important;
+    height: 27px !important;
+    margin: 0 !important;
+    background-size: contain !important;
+    background-position: center !important;
+}
+
+/* Keep the package title in the bar; hide only its duplicate in the page. */
+body.exe-web-site .package-header .package-title {
+    display: none !important;
+}
+
+/* Tablet: title remains visible and controls become slightly narrower. */
+@media (min-width: 676px) and (max-width: 1199.98px) {
+    body.exe-web-site .nav-buttons { gap: 10px !important; padding: 0 12px !important; }
+    body.exe-web-site .nav-buttons #topBarTitle .top-bar-title { font-size: 17px !important; }
+    body.exe-web-site .nav-buttons .nav-button-left,
+    body.exe-web-site .nav-buttons .nav-button-right {
+        flex-basis: 112px !important;
+        width: 112px !important;
+        min-width: 112px !important;
+        max-width: 112px !important;
+    }
+}
+
+/* Mobile: compact controls, title hidden to protect navigation usability. */
+@media (max-width: 675.98px) {
+    body.exe-web-site .nav-buttons { gap: 8px !important; padding: 0 10px !important; }
+    body.exe-web-site .nav-buttons #topBarTitle { display: none !important; }
+    body.exe-web-site .nav-buttons #siteNavToggler,
+    body.exe-web-site .nav-buttons #searchBarToggler,
+    body.exe-web-site .nav-buttons #darkModeToggler {
+        flex-basis: 40px !important;
+        width: 40px !important;
+        min-width: 40px !important;
+        max-width: 40px !important;
+        height: 40px !important;
+        min-height: 40px !important;
+        max-height: 40px !important;
+    }
+    body.exe-web-site .nav-buttons #darkModeToggler { margin-left: auto !important; }
+    body.exe-web-site .nav-buttons .nav-button-left,
+    body.exe-web-site .nav-buttons .nav-button-right {
+        flex: 0 0 48px !important;
+        width: 48px !important;
+        min-width: 48px !important;
+        max-width: 48px !important;
+        height: 50px !important;
+        min-height: 50px !important;
+        padding: 0 !important;
+        justify-content: center !important;
+        border-radius: 12px !important;
+    }
+    body.exe-web-site .nav-buttons .nav-button-left > span,
+    body.exe-web-site .nav-buttons .nav-button-right > span {
+        position: absolute !important;
+        width: 1px !important;
+        height: 1px !important;
+        padding: 0 !important;
+        margin: -1px !important;
+        overflow: hidden !important;
+        clip: rect(0, 0, 0, 0) !important;
+        white-space: nowrap !important;
+        border: 0 !important;
+    }
+    body.exe-web-site .nav-buttons .nav-button-left::before,
+    body.exe-web-site .nav-buttons .nav-button-right::after {
+        flex-basis: 30px !important;
+        width: 30px !important;
+        min-width: 30px !important;
+        height: 30px !important;
+    }
+}
+@media (max-width: 359.98px) {
+    body.exe-web-site .nav-buttons { gap: 5px !important; padding: 0 7px !important; }
+    body.exe-web-site .nav-buttons #siteNavToggler,
+    body.exe-web-site .nav-buttons #searchBarToggler,
+    body.exe-web-site .nav-buttons #darkModeToggler {
+        flex-basis: 36px !important;
+        width: 36px !important;
+        min-width: 36px !important;
+        max-width: 36px !important;
+    }
+    body.exe-web-site .nav-buttons .nav-button-left,
+    body.exe-web-site .nav-buttons .nav-button-right {
+        flex-basis: 44px !important;
+        width: 44px !important;
+        min-width: 44px !important;
+        max-width: 44px !important;
+    }
+}
